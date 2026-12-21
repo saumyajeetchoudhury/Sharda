@@ -1,0 +1,60 @@
+/* ==========================================================================
+   Sharda Boutique Residence — Design Tokens
+   Brand colours sampled from logo.png; room accents from STHIRA renders.
+   ========================================================================== */
+
+:root {
+  /* Core brand palette */
+  --cream: #f3e7d7;         /* Sampled from logo.png background for seamless blend */
+  --cream-deep: #eadbc6;    /* Alternate section ground, cards */
+  --green: #1f3a2c;         /* Headings, primary text, buttons */
+  --green-deep: #14241a;    /* Deeper hover / contrast state */
+  --gold: #b08d57;          /* Lines, ornaments, accents, hover states */
+  --gold-logo: #be9e6b;     /* Sampled logo gold */
+  --gold-soft: #cdb78f;     /* Thin dividers, subtle borders */
+  --ink: #2b2b26;           /* Body text */
+  --ink-muted: #56544b;     /* Secondary / placeholder captions */
+
+  /* Interior accents (sparingly applied) */
+  --sage: #7e9a72;          /* Soft panels, image-frame mats, hover tints */
+  --terracotta: #d2a170;    /* Arch shapes only, echoing bedroom niches */
+  --walnut: #7b4e33;        /* Fine rules, small details */
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Jost", system-ui, -apple-system, sans-serif;
+  --font-odia: "Noto Serif Oriya", serif;
+
+  /* Type scale */
+  --text-xs: 0.75rem;       /* 12px */
+  --text-sm: 0.875rem;      /* 14px */
+  --text-base: 1rem;        /* 16px */
+  --text-md: 1.125rem;      /* 18px */
+  --text-lg: clamp(1.25rem, 1.8vw, 1.5rem);
+  --text-xl: clamp(1.75rem, 3.2vw, 2.75rem);
+  --text-2xl: clamp(2.25rem, 4.8vw, 4rem);
+
+  /* Spacing & layout */
+  --container-max: 76rem;   /* 1216px */
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-py: clamp(4rem, 8vw, 7.5rem);
+  --header-h: 4.5rem;
+
+  /* Radii & borders */
+  --radius-sm: 2px;
+  --radius-arch: 50% 50% 0 0 / 34% 34% 0 0;
+  --border-hairline: 1px solid var(--gold-soft);
+  --border-placeholder: 1px dashed var(--gold);
+
+  /* Aspect ratios */
+  --ratio-room: 16 / 9;
+
+  /* Motion */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-base: 0.45s;
+
+  /* Layering */
+  --z-base: 1;
+  --z-header: 50;
+  --z-drawer: 60;
+}

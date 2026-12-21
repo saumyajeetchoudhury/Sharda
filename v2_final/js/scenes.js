@@ -1,0 +1,300 @@
+// Page-wide set pieces for Sharda. Everything here is decoration: the page reads fine without it.
+import { rosette, svg, dayDial, seal } from './ornaments.js';
+
+const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const SHAPES = 'path, circle';
+
+/* ---------- Hero edge: the house mark settles and two brass rules draw outward from it, once ---------- */
+export function heroEdgeScene(gsap, ScrollTrigger) {
+  const edge = document.querySelector('.hero-edge');
+  if (!edge) return;
+  const mark = edge.querySelector('.hero-edge__mark');
+  const rules = edge.querySelectorAll('.hero-edge__rule');
+  gsap.set(mark, { autoAlpha: 0, y: 8 });
+  gsap.set(rules, { scaleX: 0 });
+  gsap.timeline({ scrollTrigger: { trigger: edge, start: 'top 90%', once: true } })
+    .to(mark, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power2.out', clearProps: 'transform' })
+    .to(rules, { scaleX: 1, duration: 0.9, ease: 'power3.out' }, '-=0.45');
+}
+
+/* ---------- Interlude: words light up as you read, photographs drift in arches ---------- */
+export function interludeScene(gsap, SplitText) {
+  const suite = document.getElementById('suite');
+  if (!suite) return;
+  const shot = (file, cls) => `<figure class="interlude__arch ${cls}"><img class="editorial-photo" src="../renders/${file}" alt="" loading="lazy" /></figure>`;
+  let wheel = '';
+  [190, 150, 96].forEach((r, i) => { wheel += rosette(200, 200, r, 16 - i * 4) + `<circle cx="200" cy="200" r="${r + 6}"/>`; });
+  suite.insertAdjacentHTML('beforebegin', `<section class="interlude" aria-label="About the suite">
+    ${svg('ornament interlude__wheel', '0 0 400 400', wheel)}
+    ${shot('chambre-c.webp', 'interlude__arch--l')}
+    <p class="interlude__text">Tall green doors. Painted terracotta arches. Cool terrazzo underfoot, and afternoon sun falling through wrought-iron grilles.</p>
+    ${shot('salon-a.webp', 'interlude__arch--r')}
+    <p class="interlude__tag">Design visualisation · Interiors by STHIRA Studio</p>
+  </section>`);
+  const section = document.querySelector('.interlude');
+  const through = { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 0.6 };
+  const words = SplitText ? new SplitText(section.querySelector('.interlude__text'), { type: 'words' }).words : null;
+  if (words) {
+    gsap.fromTo(words, { opacity: 0.16, y: 10 }, {
+      opacity: 1, y: 0, stagger: 0.1, ease: 'none',
+      scrollTrigger: { trigger: section, start: 'top 70%', end: 'center 45%', scrub: true }
+    });
+  }
+  const small = () => window.innerWidth <= 760;
+  const travel = { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true };
+  gsap.fromTo('.interlude__wheel', { rotation: -60, scale: 0.8 }, { rotation: 60, scale: 1.15, ease: 'none', scrollTrigger: { ...through } });
+  gsap.fromTo('.interlude__arch--l', { y: () => (small() ? 30 : 160) }, { y: () => (small() ? -30 : -160), ease: 'none', scrollTrigger: { ...travel } });
+  gsap.fromTo('.interlude__arch--r', { y: () => (small() ? 40 : 260) }, { y: () => (small() ? -30 : -220), ease: 'none', scrollTrigger: { ...travel } });
+  gsap.fromTo('.interlude__arch img', { scale: 1.4 }, { scale: 1.05, ease: 'none', scrollTrigger: { ...through } });
+}
+
+/* ---------- Headings and copy rise into place ---------- */
+function headingScene(gsap, SplitText) {
+  document.querySelectorAll('.section-title').forEach((title) => {
+    if (!SplitText) return;
+    const { words } = new SplitText(title, { type: 'words', mask: 'words' });
+    gsap.from(words, {
+      yPercent: 110, rotation: 6, duration: 1, ease: 'expo.out', stagger: 0.07,
+      scrollTrigger: { trigger: title, start: 'top 90%', once: true }
+    });
+  });
+  const soft = '.french-kicker, .section-lead:not(#rhythm-summary), .stay-form .field, .stay-actions';
+  document.querySelectorAll(soft).forEach((el) => {
+    if (el.closest('.room-editorial')) return;
+    gsap.from(el, { y: 36, autoAlpha: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 94%', once: true } });
+  });
+}
+
+/* ---------- Bhubaneswar: a torana draws itself, routes are inked, notes re-set ---------- */
+function mapScene(gsap) {
+  const section = document.getElementById('explore');
+  if (!section) return;
+  const frame = section.querySelector('.torana-frame');
+  if (frame) {
+    const q = (s) => frame.querySelectorAll(s);
+    gsap.set(q('.tf-rosette .tf-ros'), { transformBox: 'fill-box', transformOrigin: '50% 50%' });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: section, start: 'top 85%', end: 'top 15%', scrub: 0.6 } });
+    tl.fromTo(q('.tf-lintels path'), { drawSVG: '50% 50%' }, { drawSVG: '0% 100%', stagger: 0.12, ease: 'none', duration: 1 })
+      .fromTo(q('.tf-arch path'), { drawSVG: '0% 0%' }, { drawSVG: '0% 100%', stagger: 0.1, ease: 'none', duration: 1.2 }, '-=0.5')
+      .fromTo(q('.tf-detail'), { autoAlpha: 0 }, { autoAlpha: 0.85, ease: 'none', duration: 0.8 }, '-=0.6')
+      .fromTo(q('.tf-rosette'), { autoAlpha: 0 }, { autoAlpha: 1, ease: 'none', duration: 0.4 }, '-=0.5')
+      .fromTo(q('.tf-ros'), { scale: 0.6 }, { scale: 1, ease: 'none', duration: 0.5 }, '<');
+    gsap.fromTo(q('.tf-pillar'), { clipPath: 'inset(0 0 100% 0)' }, {
+      clipPath: 'inset(0 0 0% 0)', duration: 1.8, ease: 'power2.inOut', stagger: 0.15, clearProps: 'clipPath',
+      scrollTrigger: { trigger: section, start: 'top 55%', once: true }
+    });
+    gsap.fromTo(q('.tf-sillg'), { autoAlpha: 0 }, {
+      autoAlpha: 1, duration: 1.2, ease: 'power2.out',
+      scrollTrigger: { trigger: q('.tf-sill')[0], start: 'top 95%', once: true }
+    });
+  }
+  gsap.from('.map-canvas', {
+    clipPath: 'inset(0% 50% 0% 50%)', duration: 1.3, ease: 'expo.inOut', clearProps: 'clipPath',
+    scrollTrigger: { trigger: '.map-canvas', start: 'top 85%', once: true }
+  });
+  // the road draws itself like ink; the dash is cleared afterwards so it stays crisp when the map is zoomed
+  const ink = ({ paths = [], animate }) => {
+    if (!animate) return;
+    paths.forEach((p, i) => {
+      if (!p || typeof p.getTotalLength !== 'function') return;
+      const len = p.getTotalLength();
+      gsap.fromTo(p, { strokeDasharray: len, strokeDashoffset: len },
+        { strokeDashoffset: 0, duration: Math.min(2.2, 0.7 + len / 2600), ease: 'power2.inOut', delay: i * 0.05, overwrite: true, clearProps: 'strokeDasharray,strokeDashoffset' });
+    });
+  };
+  document.addEventListener('sharda:route', (e) => {
+    ink(e.detail);
+    gsap.fromTo('.journal-card__meta, .journal-card__title, .journal-card__note, .journal-card__tip',
+      { x: 40, autoAlpha: 0 },
+      { x: 0, autoAlpha: 1, duration: 0.7, stagger: 0.07, ease: 'power3.out', overwrite: true, clearProps: 'transform' });
+  });
+}
+
+/* ---------- Gallery: frames unveil from the sill up, with drifting photographs ---------- */
+function galleryScene(gsap) {
+  document.querySelectorAll('.gallery-item').forEach((item, i) => {
+    const img = item.querySelector('img');
+    const tl = gsap.timeline({ delay: (i % 4) * 0.09, scrollTrigger: { trigger: item, start: 'top 94%', once: true } });
+    tl.fromTo(item, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.inOut', clearProps: 'clipPath' })
+      .fromTo(img, { scale: 1.45 }, { scale: 1, duration: 1.5, ease: 'expo.out', clearProps: 'transform' }, 0.2);
+    if (!fine) return;
+    const rx = gsap.quickTo(item, 'rotationX', { duration: 0.5 });
+    const ry = gsap.quickTo(item, 'rotationY', { duration: 0.5 });
+    gsap.set(item, { transformPerspective: 900 });
+    let r = null;
+    item.addEventListener('pointerenter', () => { r = item.getBoundingClientRect(); });
+    item.addEventListener('pointermove', (e) => {
+      if (!r) r = item.getBoundingClientRect();
+      ry(((e.clientX - r.left) / r.width - 0.5) * 7);
+      rx(((e.clientY - r.top) / r.height - 0.5) * -7);
+    });
+    item.addEventListener('pointerleave', () => { r = null; rx(0); ry(0); });
+  });
+}
+
+/* ---------- House rhythm: the sun travels and the sky changes with each tab ---------- */
+function rhythmScene(gsap) {
+  const section = document.getElementById('rhythm');
+  const tabs = section?.querySelector('.rhythm-tabs');
+  if (!tabs) return;
+  tabs.insertAdjacentHTML('beforebegin', dayDial());
+  section.insertAdjacentHTML('afterbegin', '<div class="sky" aria-hidden="true"></div>');
+  const sun = section.querySelector('.dial__sun');
+  const trail = section.querySelector('.dial__trail');
+  const rays = section.querySelector('.dial__rays');
+  const sky = section.querySelector('.sky');
+  const times = {
+    morning: { t: 0.14, sky: 'rgba(200, 135, 91, 0.34)' },
+    work: { t: 0.5, sky: 'rgba(212, 176, 120, 0.20)' },
+    evening: { t: 0.88, sky: 'rgba(92, 62, 110, 0.42)' }
+  };
+  const state = { t: 0 };
+  let active = 'morning';
+  const place = () => {
+    const a = Math.PI * (1 - state.t);
+    sun.setAttribute('transform', `translate(${180 + 150 * Math.cos(a)} ${170 - 150 * Math.sin(a)})`);
+    gsap.set(trail, { drawSVG: `0% ${state.t * 100}%` });
+  };
+  const go = (key) => {
+    gsap.to(state, { t: times[key].t, duration: 1.4, ease: 'power3.inOut', onUpdate: place, overwrite: true });
+    gsap.to(sky, { '--sky': times[key].sky, duration: 1.4 });
+    gsap.fromTo('#rhythm-heading, #rhythm-summary, #rhythm-list li',
+      { x: -34, autoAlpha: 0 },
+      { x: 0, autoAlpha: 1, duration: 0.7, stagger: 0.07, ease: 'power3.out', delay: 0.2, overwrite: true, clearProps: 'transform' });
+  };
+  place();
+  gsap.to(rays, { rotation: 360, duration: 24, repeat: -1, ease: 'none', svgOrigin: '0 0' });
+  tabs.querySelectorAll('.rhythm-tab').forEach((b) => b.addEventListener('click', () => { active = b.dataset.rhythm; go(active); }));
+  window.ScrollTrigger.create({ trigger: section, start: 'top 60%', once: true, onEnter: () => go(active) });
+  // the section height changes with the tab and the open answer
+  document.addEventListener('sharda:rhythm', () => gsap.delayedCall(0.1, () => window.ScrollTrigger.refresh()));
+}
+
+
+/* ---------- Jali light: a lattice in the green sections that wakes under the pointer ---------- */
+function jaliField(gsap, section) {
+  if (!section) return;
+  const canvas = document.createElement('canvas');
+  canvas.className = 'jali';
+  canvas.setAttribute('aria-hidden', 'true');
+  section.prepend(canvas);
+  const ctx = canvas.getContext('2d');
+  const mouse = { x: -999, y: -999 };
+  let pointer = null;
+  let gap = 46;
+  let w = 0; let h = 0; let visible = false;
+  const size = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    w = section.clientWidth; h = section.clientHeight;
+    gap = window.innerWidth < 700 ? 52 : 46;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  new ResizeObserver(size).observe(section);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(section);
+  section.addEventListener('pointermove', (e) => { pointer = { x: e.clientX, y: e.clientY }; });
+  section.addEventListener('pointerleave', () => { pointer = null; mouse.x = -999; mouse.y = -999; });
+  gsap.ticker.add((time) => {
+    if (!visible) return;
+    if (pointer) {
+      const r = section.getBoundingClientRect();
+      mouse.x = pointer.x - r.left; mouse.y = pointer.y - r.top;
+    }
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = '#d4b078';
+    for (let row = 0, y = 0; y < h + gap; row += 1, y += gap / 2) {
+      for (let x = row % 2 ? gap / 2 : 0; x < w + gap; x += gap) {
+        const near = Math.max(0, 1 - Math.hypot(x - mouse.x, y - mouse.y) / 190);
+        const wave = (Math.sin(x * 0.008 + y * 0.011 - time * 1.1) + 1) / 2;
+        const s = 2 + wave * 3 + near * 13;
+        ctx.globalAlpha = 0.04 + wave * 0.1 + near * 0.5;
+        ctx.beginPath();
+        ctx.moveTo(x, y - s);
+        ctx.quadraticCurveTo(x, y, x + s, y);
+        ctx.quadraticCurveTo(x, y, x, y + s);
+        ctx.quadraticCurveTo(x, y, x - s, y);
+        ctx.quadraticCurveTo(x, y, x, y - s);
+        ctx.stroke();
+      }
+    }
+  });
+}
+
+/* ---------- Stay seal and the closing wordmark ---------- */
+function closingScene(gsap, SplitText) {
+  const lead = document.getElementById('stay-address');
+  if (lead) {
+    lead.insertAdjacentHTML('afterend', seal());
+    const el = lead.nextElementSibling;
+    gsap.to(el.querySelector('.seal__ring'), { rotation: 360, duration: 30, repeat: -1, ease: 'none', transformOrigin: '50% 50%' });
+    gsap.fromTo(el.querySelectorAll(`.seal__art :is(${SHAPES})`), { drawSVG: '0%' },
+      { drawSVG: '100%', duration: 1.4, stagger: { amount: 0.8 }, scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+  }
+  const footer = document.querySelector('.site-footer');
+  if (!footer) return;
+  footer.insertAdjacentHTML('afterbegin', '<div class="giant" aria-hidden="true">SHARDA</div>');
+  if (!SplitText) return;
+  const { chars } = new SplitText(footer.querySelector('.giant'), { type: 'chars' });
+  gsap.from(chars, {
+    yPercent: 105, rotation: 8, stagger: 0.08, ease: 'none',
+    scrollTrigger: { trigger: footer, start: 'top 95%', end: 'bottom bottom', scrub: 0.6 }
+  });
+}
+
+/* ---------- Page chrome: progress thread, tucking header, magnetic buttons ---------- */
+function chrome(gsap, ScrollTrigger) {
+  document.body.insertAdjacentHTML('beforeend', '<div class="thread" aria-hidden="true"></div>');
+  gsap.fromTo('.thread', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+  const header = document.getElementById('site-header');
+  ScrollTrigger.create({
+    start: 0, end: 'max',
+    onUpdate: (s) => header?.classList.toggle('is-tucked',
+      s.direction === 1 && s.scroll() > window.innerHeight && !header.contains(document.activeElement)
+        && document.getElementById('mobile-drawer')?.hidden !== false)
+  });
+  header?.addEventListener('focusin', () => header.classList.remove('is-tucked'));
+  if (!fine) return;
+  document.querySelectorAll('.hero__actions .btn, .header-actions .btn, .stay-actions .btn').forEach((btn) => {
+    const x = gsap.quickTo(btn, 'x', { duration: 0.45, ease: 'power3' });
+    const y = gsap.quickTo(btn, 'y', { duration: 0.45, ease: 'power3' });
+    let r = null;
+    btn.addEventListener('pointerenter', () => { r = btn.getBoundingClientRect(); });
+    btn.addEventListener('pointermove', (e) => {
+      if (!r) r = btn.getBoundingClientRect();
+      x((e.clientX - r.left - r.width / 2) * 0.25);
+      y((e.clientY - r.top - r.height / 2) * 0.4);
+    });
+    btn.addEventListener('pointerleave', () => { r = null; x(0); y(0); });
+  });
+}
+
+export function lowerScenes(gsap, ScrollTrigger, SplitText) {
+  headingScene(gsap, SplitText);
+  mapScene(gsap);
+  galleryScene(gsap);
+  rhythmScene(gsap);
+  jaliField(gsap, document.getElementById('explore'));
+  jaliField(gsap, document.getElementById('rhythm'));
+  closingScene(gsap, SplitText);
+  chrome(gsap, ScrollTrigger);
+}
+
+
+/* ---------- Still version of the day dial: reduced motion, or the animation libraries failed ---------- */
+export function staticRhythm() {
+  const section = document.getElementById('rhythm');
+  const tabs = section?.querySelector('.rhythm-tabs');
+  if (!tabs || section.querySelector('.dial')) return;
+  tabs.insertAdjacentHTML('beforebegin', dayDial());
+  const sun = section.querySelector('.dial__sun');
+  const trail = section.querySelector('.dial__trail');
+  const t = { morning: 0.14, work: 0.5, evening: 0.88 };
+  const len = trail.getTotalLength();
+  const place = (key) => {
+    const a = Math.PI * (1 - t[key]);
+    sun.setAttribute('transform', `translate(${180 + 150 * Math.cos(a)} ${170 - 150 * Math.sin(a)})`);
+    trail.style.strokeDasharray = `${len * t[key]} ${len}`;
+  };
+  place('morning');
+  tabs.querySelectorAll('.rhythm-tab').forEach((b) => b.addEventListener('click', () => place(b.dataset.rhythm)));
+}

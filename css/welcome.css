@@ -1,0 +1,78 @@
+/* ==========================================================================
+   Sharda Boutique Residence — Stage 3: Welcome
+   ========================================================================== */
+
+.welcome-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.welcome-visual {
+  width: min(100%, 26rem);
+  margin-inline: auto;
+}
+
+.welcome-content {
+  max-width: 34rem;
+}
+
+.welcome-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.welcome-content .section-header {
+  margin-bottom: 1.5rem;
+}
+
+.welcome-note-card {
+  padding: clamp(1.35rem, 3vw, 1.85rem);
+  background-color: rgba(243, 231, 215, 0.65);
+  border: 1px solid var(--gold-soft);
+}
+
+.welcome-note-card .placeholder-tag {
+  display: block;
+  margin-bottom: 0.45rem;
+}
+
+.welcome-note-card .placeholder-note {
+  max-width: 44ch;
+  line-height: 1.75;
+}
+
+.welcome-aside {
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.welcome-meta {
+  font-size: var(--text-xs);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--walnut);
+}
+
+@media (min-width: 48rem) {
+  .welcome-grid {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  }
+
+  .welcome-visual {
+    width: min(100%, 27rem);
+  }
+}
+
+@media (min-width: 64rem) {
+  .welcome-visual {
+    width: min(100%, 29rem);
+  }
+}

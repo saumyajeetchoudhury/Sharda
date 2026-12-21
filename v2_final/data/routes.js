@@ -1,0 +1,13 @@
+// Road routes from Sharda, fetched once from routing.openstreetmap.de (OpenStreetMap data). Distances in metres, durations in seconds, p = encoded polyline (precision 5, lat/lng).
+export const ROUTES = {
+  ekamra: { d: 1248, t: 94, p: 'cxxzBep{jODaClBOfKY~Pd@tBsa@' },
+  lingaraj: { d: 6974, t: 506, p: 'cxxzBep{jODaCnLg@dSb@|O`BjL|BtLfDnRjIbJjF`Bb@xf@qu@pJ}OpD|CjEhBbDe@zEyBjC[te@Sda@f@n`@[ZrDA`CSfCoBjH}AtKbBh@eBnI' },
+  mukteswara: { d: 6083, t: 464, p: 'cxxzBep{jODaCnLg@dSb@|O`BjL|BtLfDnRjIbJjF`Bb@xf@qu@pJ}OpD|CjEhBbDe@zEyBjC[dc@SvSV?dKw@rG~ErCzBaF`AcEfBkCG]' },
+  khandagiri: { d: 9760, t: 618, p: 'cxxzBep{jOFwBemAhJ_@bMd@|JGnAlAvGxB|GjbB~bDjEhHzDbElI`GnFfCnDhArcAdWjAXNYfHnBzo@`Zg@zAM|LLhIGlAY|@}ClCkJtD{AT' },
+  dhauli: { d: 12957, t: 950, p: 'cxxzBep{jODaCnLg@dSb@|O`BjL|BtLfDnRjIbJjF`Bb@xf@qu@pJ}OpD|CjEhBbDe@bGeC|N]zXEda@f@|j@_@to@DfCoA|MaNfSkNl^qe@~BgBbFuAn@w@nk@fU|Ep@hDGpK~TtC|InJtDtWrBvTyCpDWzCRnIbBDp@gAtEeCnB}@^Rd@Kx@cBvBS@YwAe@Fa@rDOPYI' },
+  konark: { d: 64048, t: 3732, p: 'cxxzBep{jODaCnLg@dSb@|O`BjL|BtLfDnRjIbJjF`Bb@xf@qu@pJ}OpD|CjEhBbDe@bGeC|N]zXEda@f@|j@_@to@DfCoA|MaNfSkNl[cb@dCsCxAaAjEiAfAcAll@rUbGf@dEc@jDwArDuDdSkf@rAwBdC{BdB}@rEeAxBKjIf@bQhBtUvEp^|@rFCtDWdTmDxGQrCVnq@xKdD`AfDbBlDxCbGxG`C|DrGzRfDjE|QpNdDvA`ItBfNfHjUdFnUxHtEdAfPbA|_@pD`Ml@tEHvBMrAQ`EuArDoCpY_a@bEkEfLiIxFgCbG{AA_PX{D\\s@JyA?kFjAwTuFaYFkA~@aDbAw@dR{AxAs@bCkDzD{Kp@}@tFkDvLoTz@oBbEgOpGkH|CgB`MsFbEqCx@oAzEmMlBkCrEmEr@qA|CcXt@}JlIwYz@iFrA_QdGaOtDeWlD{KzB}LXeDt@uXf@qFzHwYtIw`@j@mBx@iAhQoMtKyJXs@[{CcByF]}J_@yD`A_HRkD?cTVuJhI_p@d@mAzD_GzAoD~@kD~BuNnAuEbAwCdNeZtTyp@jNe_@hCqInCiLxDmSfJm]vIm^j@sE`A}Tn@_EjWcUlBoMgB_QAo@\\m@dB_AvPgGzSkJjDo@~BFh`A~LrQfFp[|DtBt@rC`B~Bp@~Sb@pBG`Ci@z[{LhEiAbF_@dNB|PkAjLCtTkCtQwCbPMnCTtBr@`IrG`DnBrCz@fCD~AKxZoG`RiFpHwD`JeGdPmHz@gAhA{CbAqHzAgBzEoBhEPzC[rToEdUqHpI}F|I_I`Wub@be@ad@xd@qb@rYiSxfAmx@bB_C`CoF~AyAzQsKtD}D`^iX`~BeaBlEuArDOlFLx@DjPlEbGVnBq@fNkPvNuSza@ip@BiA_D{LMmAA_Kp@uCzA[jHSvM`EyAxDAj@' },
+  ekamrakanan: { d: 5350, t: 603, p: 'cxxzBep{jOFwBemAhJ_@bMh@rKp@fEtApFjA~CbCrEiB`@kAfKiDvR}Db[}AvOs@xNI|Ko@dKuD[yBLcBn@oBvDA~@R|@UTo@MoC}A_@EsAh@k@jAA~@\\lAmCtCcAH' },
+  nandankanan: { d: 15513, t: 1061, p: 'cxxzBep{jOFwBkX~Bqn@hEaPfBmFEqi@wB}T_AuGi@_@\\gGrWiFhOoAnk@}~@{@alBkMerAw[cq@kGkBq@aCyAqH{GkBkAeFsCcBi@_PTo`@tPwDzBkB~BiD`G{A`BaNtKyE~CwBx@iEX_COol@eN{RcGEjASb@WDIzBRRSxFNNQRsC`{@' },
+  yogini: { d: 10959, t: 816, p: 'cxxzBep{jODaCnLg@dSb@|O`BjL|BtLfDnRjIbJjF`Bb@xf@qu@pJ}OpD|CjEhBbDe@zEyBjC[dc@SvSVk@aKI_HjD{i@h@aXRi@xBoAfBuBv@sDUwDy@{CzAaML_EQaUReEbSw_AdClAvHbFfCjChBuBzKdK`G`C|Fl@dHMtKgAbAaD|@[fAyAh@uABYq@_B' },
+  kalabhoomi: { d: 11969, t: 753, p: 'cxxzBep{jOFwBemAhJ_@bMd@|JGnAlAvGhAxD~DxI~Px[zkAn~BjEhHtFxFrGjEnFfCnDhA~eA~WNYrD~@dNvFx@w@vGsYvCyKdFsVbJoWVaCc@wBjBoDrDmFnFaMlVyFvHTANcIOgUfFqFzLn@B~@UrAJ' }
+};

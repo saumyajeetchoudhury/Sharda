@@ -1,0 +1,48 @@
+/* ==========================================================================
+   Sharda v2 — High-Contrast Editorial Sanctuary Tokens
+   ========================================================================== */
+
+:root {
+  /* Sunlit Limestone & Deep Emerald Rhythm */
+  --limestone: #f5efe6;
+  --cream: #ece3d5;
+  --cream-card: #faf6ef;
+
+  --emerald: #15281e;
+  --emerald-deep: #0f1d16;
+  --emerald-soft: #213c2e;
+  --sage: #7e9a72;
+
+  --brass: #b8925a;
+  --brass-bright: #d4b078;
+  --brass-hairline: rgba(184, 146, 90, 0.35);
+
+  --terracotta: #c8875b;
+  --walnut: #7b4e33;
+  --ink: #22201b;
+  --ink-muted: #5a554b;
+  --ivory: #f5efe6;
+  --ivory-muted: rgba(245, 239, 230, 0.74);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-odia: 'Noto Serif Oriya', serif;
+
+  /* Dramatic Editorial Type Scale */
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.1rem;
+  --text-2xl: clamp(2.1rem, 3.8vw, 3.25rem);
+  --text-hero: clamp(2.55rem, 4.7vw, 4.45rem);
+
+  /* Layout */
+  --container-max: 1340px;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --section-pad: clamp(3.5rem, 6.2vw, 5.5rem);
+  --header-h: 74px;
+
+  /* Architectural Geometry */
+  --radius-arch: 999px 999px 4px 4px;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}

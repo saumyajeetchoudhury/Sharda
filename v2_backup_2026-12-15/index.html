@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sharda · Boutique Residence, Bhubaneswar</title>
+    <meta
+      name="description"
+      content="Sharda (ଶାରଦା) — A quiet-luxury boutique homestay in Bhubaneswar blending Odia heritage with subtle Parisian tailoring."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Noto+Serif+Oriya:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="./css/tokens.css?v=8" />
+    <link rel="stylesheet" href="./css/base.css?v=8" />
+    <link rel="stylesheet" href="./css/sections.css?v=8" />
+  </head>
+  <body>
+    <!-- Filigree Page-Entry Curtain -->
+    <div id="page-curtain" class="page-curtain" aria-hidden="true">
+      <div class="page-curtain__inner">
+        <div class="page-curtain__odia">ଶାରଦା</div>
+        <p class="page-curtain__brand">Sharda</p>
+      </div>
+    </div>
+
+    <!-- Masked Vertical-Stripe Navigation Transition -->
+    <div id="nav-curtain" class="nav-curtain" aria-hidden="true">
+      <div class="nav-curtain__stripe"></div>
+      <div class="nav-curtain__stripe nav-curtain__stripe--alt"></div>
+      <div class="nav-curtain__stripe"></div>
+      <div class="nav-curtain__stripe nav-curtain__stripe--alt"></div>
+      <div class="nav-curtain__stripe"></div>
+      <div class="nav-curtain__stripe nav-curtain__stripe--alt"></div>
+      <div class="nav-curtain__stripe"></div>
+      <div class="nav-curtain__stripe nav-curtain__stripe--alt"></div>
+      <div class="nav-curtain__mark">
+        <span class="odia-mark">ଶାରଦା</span>
+        <span class="nav-curtain__line"></span>
+      </div>
+    </div>
+
+    <!-- Bespoke Brass-Dot Magnetic Cursor (Desktop) -->
+    <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+    <div id="cursor-ring" class="cursor-ring" aria-hidden="true"></div>
+
+    <!-- Sticky Editorial Top Bar -->
+    <header id="site-header" class="site-header">
+      <div class="container site-header__inner">
+        <a href="#hero" class="brand-mark" aria-label="Sharda — Boutique Residence, Bhubaneswar">
+          <img src="../assets/logo-transparent.png" alt="Sharda — Boutique Residence" />
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#suite">The Suite</a>
+          <a href="#explore">Bhubaneswar</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#rhythm">House Rhythm</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#stay" class="btn btn--primary">Plan Stay</a>
+          <button
+            id="nav-toggle"
+            class="nav-toggle"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" hidden>
+      <a href="#suite">The Suite</a>
+      <a href="#explore">Bhubaneswar</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#rhythm">House Rhythm</a>
+      <a href="#stay">Plan Your Stay</a>
+    </nav>
+
+    <main>
+      <!-- 1. Full-Bleed Cinematic Hero — Two Columns Side by Side -->
+      <section id="hero" class="hero">
+        <div class="hero__bg" aria-hidden="true">
+          <img
+            class="editorial-photo"
+            src="../renders/chambre-a-full.jpg"
+            alt=""
+            fetchpriority="high"
+          />
+          <div class="hero__scrim"></div>
+          <canvas id="hero-3d-canvas" class="hero__motes-canvas"></canvas>
+        </div>
+
+        <div class="container hero__split">
+          <div class="hero__left">
+            <img
+              id="hero-logo"
+              class="hero__logo"
+              src="../assets/logo-transparent.png"
+              alt="Sharda — Boutique Residence"
+            />
+
+            <div class="hero__eyebrow">
+              <span class="hero__odia">ଶାରଦା</span>
+              <span class="hero__place">Bhubaneswar · Boutique Residence</span>
+            </div>
+
+            <h1 class="hero__subtitle">
+              Quiet mornings, <em>temple stone</em> &amp; tailored calm.
+            </h1>
+            <p class="hero__journal">
+              A private, sunlit suite tucked into Bhubaneswar—where vertical sage stripes,
+              terracotta arches, and cool terrazzo floors invite you to slow down.
+            </p>
+
+            <div class="hero__actions">
+              <a href="#suite" class="btn btn--brass">Step Inside</a>
+              <a href="#stay" class="btn btn--ghost-light">Plan Your Stay</a>
+            </div>
+          </div>
+
+          <div class="hero__right">
+            <div class="hero-dancer-frame">
+              <img
+                src="../assets/mascot-tribhanga.svg"
+                alt="Odissi dancer in graceful tribhanga pose"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Unpinned French-Door Arch Reveal + Interactive Suite Explorer -->
+      <section id="suite" class="suite-section" aria-labelledby="suite-title">
+        <div class="container">
+          <div class="suite-header">
+            <div>
+              <p class="french-kicker">La Suite</p>
+              <h2 id="suite-title" class="section-title">Explore Every Corner</h2>
+            </div>
+            <div class="room-tabs" role="tablist" aria-label="Suite spaces">
+              <button class="room-tab is-active" type="button" role="tab" aria-selected="true" data-room="salon">
+                Le Salon
+              </button>
+              <button class="room-tab" type="button" role="tab" aria-selected="false" data-room="chambre">
+                La Chambre
+              </button>
+              <button class="room-tab" type="button" role="tab" aria-selected="false" data-room="bain">
+                La Salle de Bain
+              </button>
+            </div>
+          </div>
+
+          <div class="suite-grid">
+            <div>
+              <div id="room-stage" class="room-stage">
+                <div id="door-left" class="french-door-leaf french-door-leaf--left" aria-hidden="true"></div>
+                <div id="door-right" class="french-door-leaf french-door-leaf--right" aria-hidden="true"></div>
+                <img id="room-main-img" class="editorial-photo" src="../photos/Sittingarea_Eastwall.jpeg" alt="" />
+                <div id="hotspot-layer"></div>
+              </div>
+              <div id="room-angles" class="room-angles" aria-label="Room camera angles"></div>
+            </div>
+
+            <aside class="room-editorial" aria-live="polite">
+              <p id="room-french" class="french-kicker">Le Salon</p>
+              <h3 id="room-title" class="room-editorial__title">The Drawing &amp; Sitting Room</h3>
+              <p id="room-desc" class="section-lead"></p>
+
+              <div class="hotspot-detail">
+                <p id="hotspot-tag" class="hotspot-detail__label">Tap a brass pin</p>
+                <h4 id="hotspot-title" class="hotspot-detail__title">Architectural Detail</h4>
+                <p id="hotspot-desc" class="hotspot-detail__desc"></p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Deep-Emerald Bhubaneswar Heritage Map -->
+      <section id="explore" class="section section--emerald" aria-labelledby="explore-title">
+        <div class="toile-backdrop" aria-hidden="true"></div>
+        <div class="container" style="position: relative; z-index: 2;">
+          <p class="french-kicker">Les Environs</p>
+          <h2 id="explore-title" class="section-title">Bhubaneswar, Slowly</h2>
+          <p class="section-lead">
+            Select a landmark on the heritage compass to read our slow-travel notes and drive times
+            from Sharda.
+          </p>
+
+          <div class="explore-grid">
+            <div class="map-canvas">
+              <div
+                id="bhubaneswar-map"
+                class="leaflet-map"
+                role="region"
+                aria-label="Interactive map of Bhubaneswar landmarks around Sharda"
+              ></div>
+            </div>
+
+            <article class="journal-spread" aria-live="polite">
+              <div id="spot-pills" class="spot-pills" aria-label="Select landmark"></div>
+              <div class="journal-card__meta">
+                <span id="spot-category">Handloom &amp; Tarakasi</span>
+                <span>·</span>
+                <span id="spot-drive">5–8 min drive</span>
+              </div>
+              <h3 id="spot-name" class="journal-card__title">Ekamra Haat &amp; Crafts</h3>
+              <p id="spot-note" class="journal-card__note"></p>
+              <p id="spot-tip" class="journal-card__tip"></p>
+              <div class="journal-card__actions">
+                <a
+                  id="sharda-maps-link"
+                  class="btn btn--brass"
+                  href="https://maps.app.goo.gl/Zu7ijC2USb1SEVMz9"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Open Sharda in Google Maps
+                </a>
+                <button id="map-recenter-btn" class="btn btn--ghost-light" type="button">
+                  Recenter on Sharda
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Open Asymmetric Editorial Gallery (Sunlit Limestone) + Lightbox -->
+      <section id="gallery" class="section" aria-labelledby="gallery-title">
+        <div class="container">
+          <div class="gallery-header">
+            <div>
+              <p class="french-kicker">L’Album</p>
+              <h2 id="gallery-title" class="section-title">Inside Sharda</h2>
+              <p class="section-lead">
+                Twelve candid photographs of the residence—select any frame to view fullscreen.
+              </p>
+            </div>
+            <div class="filter-pills" role="group" aria-label="Filter gallery by room">
+              <button class="filter-pill is-active" type="button" data-filter="all">All (12)</button>
+              <button class="filter-pill" type="button" data-filter="salon">Le Salon</button>
+              <button class="filter-pill" type="button" data-filter="chambre">La Chambre</button>
+              <button class="filter-pill" type="button" data-filter="bain">La Salle de Bain</button>
+            </div>
+          </div>
+
+          <div id="gallery-grid" class="gallery-grid"></div>
+        </div>
+      </section>
+
+      <!-- 5. Deep-Emerald House Rhythm & Guest Words -->
+      <section id="rhythm" class="section section--emerald" aria-labelledby="rhythm-title">
+        <div class="toile-backdrop" aria-hidden="true"></div>
+        <div class="container rhythm-grid" style="position: relative; z-index: 2;">
+          <div>
+            <p class="french-kicker">Le Rythme</p>
+            <h2 id="rhythm-title" class="section-title">A Day at Sharda</h2>
+
+            <div class="rhythm-tabs" role="tablist" aria-label="House rhythm topics">
+              <button class="rhythm-tab is-active" type="button" role="tab" aria-selected="true" data-rhythm="morning">
+                Morning &amp; Pantry
+              </button>
+              <button class="rhythm-tab" type="button" role="tab" aria-selected="false" data-rhythm="work">
+                Remote Work
+              </button>
+              <button class="rhythm-tab" type="button" role="tab" aria-selected="false" data-rhythm="checkin">
+                Check-in &amp; Notes
+              </button>
+            </div>
+
+            <div aria-live="polite">
+              <h3 id="rhythm-heading" class="rhythm-heading"></h3>
+              <p id="rhythm-summary" class="section-lead" style="font-size: 1rem;"></p>
+              <ul id="rhythm-list" class="rhythm-list"></ul>
+            </div>
+          </div>
+
+          <aside class="guest-words">
+            <div>
+              <p class="french-kicker">Mots d’Hôtes</p>
+              <blockquote id="guest-quote" class="guest-quote"></blockquote>
+              <p id="guest-source" class="guest-source"></p>
+            </div>
+            <div class="mascot-corner">
+              <span class="odia-mark" style="font-size: 0.95rem; color: var(--brass-bright);">ଅତିଥି ଦେବୋ ଭବ</span>
+              <img src="../assets/mascot-tribhanga.svg" alt="Odissi dancer in tribhanga pose" />
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 6. Interactive Plan Your Stay (Sunlit Limestone) -->
+      <section id="stay" class="section" aria-labelledby="stay-title">
+        <div class="container">
+          <div class="stay-box">
+            <div>
+              <p class="french-kicker">Réservez</p>
+              <h2 id="stay-title" class="section-title">Plan Your Stay</h2>
+              <p class="section-lead">
+                Choose your dates and stay rhythm to compose a ready-to-send WhatsApp note directly
+                with your host, or book through Airbnb.
+              </p>
+              <p id="stay-address" style="margin-top: 1.4rem; font-size: 0.9rem; color: var(--walnut);"></p>
+            </div>
+
+            <form id="stay-form" class="stay-form">
+              <div class="field">
+                <label for="checkin">Check-in</label>
+                <input id="checkin" name="checkin" type="date" />
+              </div>
+              <div class="field">
+                <label for="checkout">Check-out</label>
+                <input id="checkout" name="checkout" type="date" />
+              </div>
+              <div class="field">
+                <label for="guests">Guests</label>
+                <select id="guests" name="guests">
+                  <option value="1 guest">1 guest</option>
+                  <option value="2 guests" selected>2 guests</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="purpose">Stay Rhythm</label>
+                <select id="purpose" name="purpose">
+                  <option value="Slow leisure & temples">Slow leisure &amp; temples</option>
+                  <option value="Remote work & quiet stay">Remote work &amp; quiet stay</option>
+                  <option value="Family visit">Family visit</option>
+                </select>
+              </div>
+              <div class="field field--full">
+                <label for="notes">Special Note (Optional)</label>
+                <textarea id="notes" name="notes" rows="2" placeholder="Early check-in, airport transfer, or local tips..."></textarea>
+              </div>
+              <p id="stay-preview" class="stay-preview" aria-live="polite"></p>
+              <div class="stay-actions">
+                <a id="whatsapp-btn" class="btn btn--primary" target="_blank" rel="noopener">
+                  Send via WhatsApp
+                </a>
+                <a id="airbnb-btn" class="btn btn--ghost" target="_blank" rel="noopener">
+                  View on Airbnb
+                </a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img src="../assets/logo-transparent.png" alt="Sharda crest" />
+            <div>
+              <div class="footer-odia">ଶାରଦା · Sharda</div>
+              <div style="font-size: 0.85rem; opacity: 0.82;">Boutique Residence · Bhubaneswar, Odisha</div>
+            </div>
+          </div>
+          <div style="font-family: var(--font-display); font-style: italic; font-size: 1.3rem; color: var(--brass-bright);">
+            À bientôt in Bhubaneswar
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>Interiors by STHIRA Studio</span>
+          <span><a href="../index.html" style="text-decoration: underline;">View Phase 1 Site</a></span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Fullscreen Lightbox -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo lightbox" hidden>
+      <button id="lightbox-close" class="lightbox__close" type="button" aria-label="Close lightbox">×</button>
+      <div class="lightbox__stage">
+        <button id="lightbox-prev" class="lightbox__nav" type="button" aria-label="Previous photo">‹</button>
+        <img id="lightbox-img" class="lightbox__img editorial-photo" src="" alt="" />
+        <button id="lightbox-next" class="lightbox__nav" type="button" aria-label="Next photo">›</button>
+      </div>
+      <div class="lightbox__meta">
+        <p id="lightbox-title" class="lightbox__title"></p>
+        <p id="lightbox-count" class="lightbox__count"></p>
+      </div>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      crossorigin=""
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+    <script type="module" src="./js/app.js?v=9"></script>
+  </body>
+</html>

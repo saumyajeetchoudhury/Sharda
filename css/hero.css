@@ -1,0 +1,261 @@
+/* ==========================================================================
+   Sharda Boutique Residence — Stage 2: Hero
+   ========================================================================== */
+
+.section--hero {
+  position: relative;
+  min-height: calc(100svh - var(--header-h));
+  padding-block: clamp(2rem, 5vh, 4rem);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background-color: var(--cream-deep);
+}
+
+/* Full-bleed background media */
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background-color: var(--cream-deep);
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  opacity: 0;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  transition: opacity 0.6s var(--ease-calm);
+}
+
+.hero-photo.is-loaded {
+  opacity: 1;
+}
+
+/* Warm atmospheric cream scrim so emblem & photo harmonize */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 50% 48%,
+      rgba(243, 231, 215, 0.34) 0%,
+      rgba(243, 231, 215, 0.14) 52%,
+      rgba(31, 58, 44, 0.18) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(243, 231, 215, 0.25) 0%,
+      rgba(243, 231, 215, 0.05) 30%,
+      rgba(243, 231, 215, 0.38) 100%
+    );
+}
+
+/* Foreground content layout */
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+/* Arched cream veil cradling the blended logo */
+.hero-emblem-card {
+  position: relative;
+  width: min(100%, 26rem);
+  padding: clamp(2.1rem, 4.5vw, 3rem) clamp(1.5rem, 4vw, 2.5rem) clamp(1.6rem, 3.5vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background-color: rgba(243, 231, 215, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 50% 50% 4px 4px / 30% 30% 4px 4px;
+  border: 1px solid rgba(176, 141, 87, 0.55);
+  box-shadow: 0 24px 60px rgba(31, 58, 44, 0.14);
+}
+
+.hero-emblem-card::before {
+  content: "";
+  position: absolute;
+  inset: 0.45rem;
+  border-radius: 50% 50% 2px 2px / 29% 29% 2px 2px;
+  border: 1px solid rgba(205, 183, 143, 0.6);
+  pointer-events: none;
+}
+
+.hero-logo {
+  width: clamp(11.5rem, 34vw, 17.5rem);
+  height: auto;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+/* Gold hairline SVG animation */
+.hero-gold-rule {
+  width: min(13rem, 72%);
+  height: 1.25rem;
+  margin-top: 0.9rem;
+  overflow: visible;
+}
+
+.hero-gold-line {
+  stroke: var(--gold);
+  stroke-width: 1;
+  fill: none;
+}
+
+.hero-gold-diamond {
+  fill: var(--gold);
+  transform-origin: center;
+  opacity: 0;
+}
+
+.hero-tagline {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  letter-spacing: 0.08em;
+  color: var(--green);
+  opacity: 0;
+}
+
+/* Odissi dancer mascot (tribhanga) */
+.hero-mascot {
+  position: relative;
+  margin: 0;
+  width: 7.75rem;
+  padding: 0.65rem 0.75rem 0.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    ellipse at 50% 52%,
+    rgba(243, 231, 215, 0.86) 0%,
+    rgba(243, 231, 215, 0.52) 60%,
+    rgba(243, 231, 215, 0) 80%
+  );
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.hero-mascot-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Render badge (automatically shown when type === "render") */
+.hero-render-tag {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 1.25rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  background-color: rgba(243, 231, 215, 0.88);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--gold-soft);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.hero-render-tag[hidden] {
+  display: none;
+}
+
+.hero-render-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background-color: var(--gold);
+}
+
+/* Scroll cue */
+.hero-scroll-cue {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 1.25rem;
+  z-index: 3;
+  display: none;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--green);
+  padding: 0.35rem 0.75rem;
+  background-color: rgba(243, 231, 215, 0.85);
+  border: 1px solid var(--gold-soft);
+}
+
+.hero-scroll-cue svg {
+  width: 0.75rem;
+  height: 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  .hero-emblem-card {
+    width: 24.5rem;
+  }
+
+  .hero-mascot {
+    position: absolute;
+    right: 0;
+    bottom: 2.5rem;
+    width: 9.75rem;
+  }
+
+  .hero-scroll-cue {
+    display: inline-flex;
+  }
+
+  .hero-inner {
+    min-height: calc(100svh - var(--header-h) - 6rem);
+    padding-bottom: 3rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero-emblem-card {
+    width: 26rem;
+  }
+
+  .hero-mascot {
+    right: 1rem;
+    bottom: 2.75rem;
+    width: clamp(10.5rem, 15vw, 13.5rem);
+  }
+}
+
+/* Reduced motion: show everything immediately, no Ken Burns */
+@media (prefers-reduced-motion: reduce) {
+  .hero-logo,
+  .hero-gold-diamond,
+  .hero-tagline,
+  .hero-mascot {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero-photo {
+    transform: none !important;
+  }
+}

@@ -1,0 +1,146 @@
+/* ==========================================================================
+   Sharda Boutique Residence — Stage 7: Suite in 3D (Dollhouse)
+   ========================================================================== */
+
+.suite3d-shell {
+  position: relative;
+  padding: clamp(0.65rem, 1.4vw, 0.9rem);
+  background-color: var(--cream);
+  border: 1px solid var(--gold-soft);
+}
+
+.suite3d-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--ratio-room);
+  min-height: 19rem;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 50% 42%,
+    #f8efe2 0%,
+    var(--cream-deep) 72%,
+    #dfd0b8 100%
+  );
+}
+
+.suite3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.suite3d-canvas:active {
+  cursor: grabbing;
+}
+
+/* Loading & Reduced-Motion Static Fallback */
+.suite3d-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  text-align: center;
+  background-color: rgba(243, 231, 215, 0.86);
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease-calm);
+}
+
+.suite3d-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Match-cut room photo overlay */
+.suite3d-matchcut {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.65s var(--ease-calm);
+  background-color: var(--cream-deep);
+}
+
+.suite3d-matchcut.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.suite3d-matchcut img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* HUD Controls Bar */
+.suite3d-bar {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.suite3d-rooms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.suite3d-pill {
+  padding: 0.42rem 0.9rem;
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--green);
+  background-color: var(--cream);
+  border: 1px solid var(--gold-soft);
+  border-radius: 999px;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.suite3d-pill:hover {
+  border-color: var(--gold);
+  background-color: var(--cream-deep);
+}
+
+.suite3d-pill.is-active {
+  background-color: var(--green);
+  border-color: var(--green);
+  color: var(--cream);
+}
+
+.suite3d-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.suite3d-hint {
+  margin: 0;
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--walnut);
+}
+
+@media (max-width: 47.99rem) {
+  .suite3d-stage {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .suite3d-canvas {
+    display: none;
+  }
+}

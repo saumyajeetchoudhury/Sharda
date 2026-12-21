@@ -1,0 +1,233 @@
+/* ==========================================================================
+   Sharda Boutique Residence — Stage 5: Comforts & Explore Bhubaneswar
+   ========================================================================== */
+
+/* 5. Comforts */
+.comforts-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.75rem, 3.5vw, 2.75rem);
+  align-items: start;
+}
+
+.comforts-feature {
+  position: relative;
+  background-color: var(--cream-deep);
+  border: 1px solid var(--gold-soft);
+  padding: clamp(0.65rem, 1.4vw, 0.9rem);
+}
+
+.comforts-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--ratio-room);
+  overflow: hidden;
+  background-color: rgba(126, 154, 114, 0.14);
+}
+
+.comforts-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.comforts-caption {
+  padding: 0.85rem 0.35rem 0.25rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.comforts-caption-label {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+
+.comforts-caption-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--green);
+}
+
+.comforts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.comfort-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+  padding: 1.15rem 1.2rem;
+  background-color: rgba(234, 219, 198, 0.45);
+  border: 1px solid var(--gold-soft);
+  transition: border-color var(--dur-base) var(--ease-calm),
+    background-color var(--dur-base) var(--ease-calm);
+}
+
+.comfort-card:hover {
+  border-color: var(--gold);
+  background-color: rgba(234, 219, 198, 0.75);
+}
+
+.comfort-icon {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  color: var(--green);
+  padding: 0.3rem;
+  border: 1px solid rgba(176, 141, 87, 0.45);
+  background-color: var(--cream);
+}
+
+.comfort-title {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--green);
+}
+
+.comfort-note {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+@media (min-width: 48rem) {
+  .comforts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .comforts-layout {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: stretch;
+  }
+
+  .comforts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+  }
+}
+
+/* 6. Explore Bhubaneswar */
+.explore-top-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.explore-top-row .section-header {
+  margin-bottom: 0;
+}
+
+.explore-mascot {
+  padding: 1.05rem 1rem 0.7rem;
+  min-width: 13.5rem;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.explore-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(0.65rem, 1.4vw, 0.85rem);
+  background-color: var(--cream);
+  border: 1px solid var(--gold-soft);
+  will-change: transform;
+}
+
+.explore-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--ratio-room);
+  background-color: rgba(234, 219, 198, 0.55);
+  border: var(--border-placeholder);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.explore-card-motif {
+  width: 2rem;
+  height: 2rem;
+  color: var(--gold);
+  opacity: 0.85;
+}
+
+.explore-card-body {
+  padding: 0.95rem 0.35rem 0.35rem;
+}
+
+.explore-card-kicker {
+  margin: 0 0 0.25rem;
+  font-size: var(--text-xs);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--walnut);
+}
+
+.explore-card-title {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--green);
+}
+
+.explore-card-note {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+@media (min-width: 48rem) {
+  .explore-top-row {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .explore-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .explore-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-block: 0.75rem 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-comfort-item],
+  [data-parallax-speed] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
