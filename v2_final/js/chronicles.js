@@ -3,7 +3,7 @@
    A closed book that unties and opens. Every page is the same size.
    Guests add pages; the host approves them into CHRONICLES.pages.
    ========================================================================== */
-import { CHRONICLES, GALLERY_PHOTOS } from '../data/sharda-data.js?v=16';
+import { CHRONICLES, GALLERY_PHOTOS } from '../data/sharda-data.js?v=23';
 
 const LOGO = '../assets/logo-transparent.png';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -107,7 +107,7 @@ export function initChronicles() {
         <div class="f">
           <div class="cb-vine l" aria-hidden="true">${sprig('#d4b078', 7, true)}</div>
           <div class="cb-vine r" aria-hidden="true">${sprig('#d4b078', 7, true)}</div>
-          <div class="cb-plaque" aria-hidden="true"><img src="${LOGO}" alt="" /><i class="m"></i><i class="lo"></i></div>
+          <div class="cb-plaque" aria-hidden="true"><img src="${LOGO}" alt="" loading="lazy" decoding="async" /><i class="m"></i><i class="lo"></i></div>
           <h1><em>The</em>Chronicles</h1>
           <p class="sub">A garden book of guests</p>
           <div class="cb-band" aria-hidden="true"><div class="cb-bow">${bowSVG()}</div></div>
@@ -148,12 +148,12 @@ export function initChronicles() {
   function picsHTML(urls, alt) {
     const u = urls.slice(0, 6);
     if (!u.length) return '<div class="cb-nopic">No photographs on this page.<br/>Only words.</div>';
-    return `<div class="cb-pics" data-n="${u.length}">${u.map((s, i) => `<div class="cb-ph" data-src="${esc(s)}" tabindex="0" role="button" aria-label="Look closer at photograph ${i + 1}"><img src="${esc(s)}" alt="${esc(alt)} photograph ${i + 1}" /></div>`).join('')}</div>`;
+    return `<div class="cb-pics" data-n="${u.length}">${u.map((s, i) => `<div class="cb-ph" data-src="${esc(s)}" tabindex="0" role="button" aria-label="Look closer at photograph ${i + 1}"><img src="${esc(s)}" alt="${esc(alt)} photograph ${i + 1}" loading="lazy" decoding="async" /></div>`).join('')}</div>`;
   }
 
   /* ---------- spreads ---------- */
   function frontSpread() {
-    const L = `<div class="cb-front"><img class="logo" src="${LOGO}" alt="Sharda Boutique Residence" />
+    const L = `<div class="cb-front"><img class="logo" src="${LOGO}" alt="Sharda Boutique Residence" loading="lazy" decoding="async" />
       <p class="kicker">The Sharda Chronicles</p><h2>Pages written by<br/>the people who stayed</h2>
       <div class="cb-orn">❦</div><p>Turn the page to read what guests left behind, or add one of your own at the end.</p></div>${sprigs}`;
     const R = `${hd('From the house', 'Where the pages begin')}<div class="cb-body">${picsHTML(houseSrc.map((p) => p.src), 'Sharda')}</div>${sprigs}`;

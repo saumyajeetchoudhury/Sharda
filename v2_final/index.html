@@ -30,9 +30,9 @@
     />
     <link rel="stylesheet" href="./css/tokens.css?v=9" />
     <link rel="stylesheet" href="./css/base.css?v=22" />
-    <link rel="stylesheet" href="./css/sections.css?v=22" />
+    <link rel="stylesheet" href="./css/sections.css?v=30" />
     <link rel="stylesheet" href="./css/motion.css?v=2" />
-    <link rel="stylesheet" href="./css/scenes.css?v=7" />
+    <link rel="stylesheet" href="./css/scenes.css?v=10" />
     <link rel="stylesheet" href="./css/chronicles.css?v=2" />
   </head>
   <body>
@@ -108,7 +108,7 @@
         <div class="hero__bg" aria-hidden="true">
           <img
             class="editorial-photo"
-            src="../renders/chambre-a.webp"
+            src="../photos/chambre-sofa-bed-wide.webp"
             alt=""
             fetchpriority="high"
           />
@@ -116,7 +116,7 @@
           
         </div>
 
-        <p class="hero__render-tag">Design visualisation · Interiors by STHIRA Studio</p>
+        <p class="hero__render-tag">Interiors by STHIRA Studio</p>
 
         <div class="container hero__split">
           <div class="hero__left">
@@ -187,11 +187,11 @@
           </div>
 
           <div class="suite-grid">
-            <div>
+            <div class="room-media">
               <div id="room-stage" class="room-stage">
                 <div id="door-left" class="french-door-leaf french-door-leaf--left" aria-hidden="true"></div>
                 <div id="door-right" class="french-door-leaf french-door-leaf--right" aria-hidden="true"></div>
-                <img id="room-main-img" class="editorial-photo" src="../photos/Sittingarea_Eastwall.jpeg" alt="" />
+                <img id="room-main-img" class="editorial-photo" src="../photos/salon-vaulted-ceiling.webp" alt="High green barrel-vaulted sitting room with ceiling fan, bookshelf, brown drum table, armchairs, and barred green window" loading="lazy" decoding="async" />
                 <div id="hotspot-layer"></div>
               </div>
               <div id="room-angles" class="room-angles" aria-label="Room camera angles"></div>
@@ -199,7 +199,7 @@
 
             <aside class="room-editorial" aria-live="polite">
               <p id="room-french" class="french-kicker">Le Salon</p>
-              <h3 id="room-title" class="room-editorial__title">The Drawing &amp; Sitting Room</h3>
+              <h3 id="room-title" class="room-editorial__title">The Vaulted Green Room</h3>
               <p id="room-desc" class="section-lead"></p>
 
               <div class="hotspot-detail">
@@ -271,18 +271,18 @@
               <p class="french-kicker">L’Album</p>
               <h2 id="gallery-title" class="section-title">Inside Sharda</h2>
               <p class="section-lead">
-                Twelve candid photographs of the residence—select any frame to view fullscreen.
+                Candid photographs of the residence—select any frame to view fullscreen.
               </p>
             </div>
             <div class="filter-pills" role="group" aria-label="Filter gallery by room">
-              <button class="filter-pill is-active" type="button" data-filter="all">All (12)</button>
-              <button class="filter-pill" type="button" data-filter="salon">Le Salon</button>
+              <button class="filter-pill is-active" type="button" data-filter="all">All</button>
               <button class="filter-pill" type="button" data-filter="chambre">La Chambre</button>
+              <button class="filter-pill" type="button" data-filter="salon">Le Salon</button>
               <button class="filter-pill" type="button" data-filter="bain">La Salle de Bain</button>
             </div>
           </div>
 
-          <div id="gallery-grid" class="gallery-grid"></div>
+          <div id="gallery-grid" class="gallery-grid" data-filter="all"></div>
         </div>
       </section>
 
@@ -314,7 +314,7 @@
           </div>
 
           <div class="mascot-corner mascot-divider">
-              <img src="../assets/mascot-tribhanga.webp" width="598" height="800" alt="Odissi dancer in tribhanga pose" />
+              <img src="../assets/mascot-tribhanga.webp" width="598" height="800" alt="Odissi dancer in tribhanga pose" loading="lazy" decoding="async" />
               <span class="odia-mark">ଅତିଥି ଦେବୋ ଭବ</span>
             </div>
 
@@ -374,9 +374,19 @@
               <h2 id="stay-title" class="section-title">Plan Your Stay</h2>
               <p class="section-lead">
                 Choose your dates and stay rhythm to compose a ready-to-send WhatsApp note directly
-                with your host, or book through Airbnb.
+                with your host, or book through Airbnb, Booking.com, or Agoda.
               </p>
               <p id="stay-address" style="margin-top: 1.4rem; font-size: 0.9rem; color: var(--walnut);"></p>
+              <div class="stay-contacts" aria-label="Contact numbers">
+                <div class="stay-contact">
+                  <span class="stay-contact__label">Primary · WhatsApp</span>
+                  <a class="stay-contact__link" href="tel:+919078988461">+91 90789 88461</a>
+                </div>
+                <div class="stay-contact">
+                  <span class="stay-contact__label">Secondary</span>
+                  <a class="stay-contact__link" href="tel:+919692251164">+91 96922 51164</a>
+                </div>
+              </div>
             </div>
 
             <form id="stay-form" class="stay-form">
@@ -412,9 +422,31 @@
                 <a id="whatsapp-btn" class="btn btn--primary" target="_blank" rel="noopener">
                   Send via WhatsApp
                 </a>
-                <a id="airbnb-btn" class="btn btn--ghost" target="_blank" rel="noopener">
-                  View on Airbnb
-                </a>
+                <div id="book-expand" class="book-expand" data-expanded="false">
+                  <button
+                    id="book-platforms-toggle"
+                    class="book-expand__toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="book-platforms-panel"
+                  >
+                    <span>Book Online</span>
+                    <span class="book-expand__chevron" aria-hidden="true">▾</span>
+                  </button>
+                  <div id="book-platforms-panel" class="book-expand__panel" aria-hidden="true">
+                    <div class="book-expand__inner">
+                      <a id="airbnb-btn" class="book-expand__link" target="_blank" rel="noopener" tabindex="-1">
+                        Airbnb <span aria-hidden="true">↗</span>
+                      </a>
+                      <a id="booking-btn" class="book-expand__link" target="_blank" rel="noopener" tabindex="-1">
+                        Booking.com <span aria-hidden="true">↗</span>
+                      </a>
+                      <a id="agoda-btn" class="book-expand__link" target="_blank" rel="noopener" tabindex="-1">
+                        Agoda <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
               </div>
             </form>
           </div>
@@ -427,7 +459,7 @@
       <div class="container">
         <div class="footer-grid">
           <div class="footer-brand">
-            <img src="../assets/logo-transparent.png" width="772" height="711" alt="Sharda crest" />
+            <img src="../assets/logo-transparent.png" width="772" height="711" alt="Sharda crest" loading="lazy" decoding="async" />
             <div>
               <div class="footer-odia">ଶାରଦା · Sharda</div>
               <div style="font-size: 0.85rem; opacity: 0.82;">Boutique Residence · Bhubaneswar, Odisha</div>
@@ -439,6 +471,11 @@
         </div>
         <div class="footer-bottom">
           <span>Interiors by STHIRA Studio</span>
+          <span class="footer-contacts">
+            <a href="tel:+919078988461">+91 90789 88461</a>
+            <span aria-hidden="true">·</span>
+            <a href="tel:+919692251164">+91 96922 51164</a>
+          </span>
         </div>
       </div>
     </footer>
@@ -467,6 +504,6 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
-    <script type="module" src="./js/app.js?v=24"></script>
+    <script type="module" src="./js/app.js?v=35"></script>
   </body>
 </html>

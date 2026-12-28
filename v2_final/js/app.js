@@ -1,5 +1,5 @@
-import { initMotion } from './motion.js?v=9';
-import { initChronicles } from './chronicles.js?v=2';
+import { initMotion } from './motion.js?v=12';
+import { initChronicles } from './chronicles.js?v=6';
 import {
   SHARDA_LOCATION,
   BOOKING_CONFIG,
@@ -9,7 +9,7 @@ import {
   HOUSE_RHYTHM,
   HOUSE_FAQ,
   GUEST_WORDS
-} from '../data/sharda-data.js?v=16';
+} from '../data/sharda-data.js?v=23';
 import { ROUTES } from '../data/routes.js?v=1';
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -215,11 +215,11 @@ function initSuiteExplorer() {
     angle.hotspots.forEach((hs, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `hotspot${idx === 0 ? ' is-active' : ''}`;
+      btn.className = `hotspot${idx === 0 ? ' is-active' : ''}${hs.tight ? ' hotspot--tight' : ''}`;
       btn.style.left = `${hs.x}%`;
       btn.style.top = `${hs.y}%`;
-      btn.dataset.h = hs.x < 30 ? 'start' : hs.x > 70 ? 'end' : 'mid';
-      btn.dataset.v = hs.y < 40 ? 'below' : 'above';
+      btn.dataset.h = hs.h || (hs.x < 30 ? 'start' : hs.x > 70 ? 'end' : 'mid');
+      btn.dataset.v = hs.v || (hs.y < 40 ? 'below' : 'above');
       btn.setAttribute('aria-label', `${hs.title} — ${hs.tag}`);
       btn.innerHTML = `+ <span class="hotspot__label">${hs.title}</span>`;
 
@@ -320,15 +320,25 @@ function initGalleryAndLightbox() {
     lastFocused?.focus();
   }
 
+  pills.forEach((pill) => {
+    const key = pill.dataset.filter;
+    const count = key === 'all' ? GALLERY_PHOTOS.length : GALLERY_PHOTOS.filter((p) => p.room === key).length;
+    const baseLabel = pill.textContent.trim().replace(/\s*\(\d+\)$/, '');
+    pill.textContent = `${baseLabel} (${count})`;
+  });
+
   const cards = GALLERY_PHOTOS.map((item) => {
     const btn = document.createElement('button');
     btn.type = 'button';
     const classes = ['gallery-item'];
     if (item.featuredArch) classes.push('gallery-item--arch');
     if (item.orientation === 'portrait') classes.push('gallery-item--portrait');
+    if (item.orientation === 'landscape') classes.push('gallery-item--landscape');
     btn.className = classes.join(' ');
     btn.innerHTML = `
-      <img class="editorial-photo" src="${item.src}" alt="${item.title}" loading="lazy" />
+      <span class="gallery-item__media">
+        <img class="editorial-photo" src="${item.src}" alt="${item.title}" loading="lazy" />
+      </span>
       <span class="gallery-item__caption">
         <span class="gallery-item__title">${item.title}</span>
         <span class="gallery-item__tag">${item.roomLabel}</span>
@@ -348,6 +358,7 @@ function initGalleryAndLightbox() {
     // finish any reveal still running so no card is left clipped
     if (animate) buttons.forEach((b) => gsap.set(b, { clearProps: 'clipPath' }));
     const state = animate ? Flip.getState(buttons) : null;
+    grid.dataset.filter = filter;
     cards.forEach(({ item, btn }) => { btn.hidden = !visibleItems.includes(item); });
     if (!animate) return;
     Flip.from(state, {
@@ -629,10 +640,41 @@ function initStayForm() {
   const preview = document.getElementById('stay-preview');
   const waBtn = document.getElementById('whatsapp-btn');
   const airbnbBtn = document.getElementById('airbnb-btn');
+  const bookingBtn = document.getElementById('booking-btn');
+  const agodaBtn = document.getElementById('agoda-btn');
+  const bookExpand = document.getElementById('book-expand');
+  const platformsToggle = document.getElementById('book-platforms-toggle');
+  const platformsPanel = document.getElementById('book-platforms-panel');
+  const platformLinks = platformsPanel ? [...platformsPanel.querySelectorAll('a')] : [];
   const addressEl = document.getElementById('stay-address');
 
   if (addressEl) addressEl.textContent = BOOKING_CONFIG.addressLabel;
   if (airbnbBtn) airbnbBtn.href = BOOKING_CONFIG.airbnbUrl;
+  if (bookingBtn) bookingBtn.href = BOOKING_CONFIG.bookingUrl;
+  if (agodaBtn) agodaBtn.href = BOOKING_CONFIG.agodaUrl;
+
+  if (bookExpand && platformsToggle && platformsPanel) {
+    const setExpanded = (open) => {
+      bookExpand.dataset.expanded = String(open);
+      platformsToggle.setAttribute('aria-expanded', String(open));
+      platformsPanel.setAttribute('aria-hidden', String(!open));
+      platformLinks.forEach((link) => {
+        link.tabIndex = open ? 0 : -1;
+      });
+    };
+    platformsToggle.addEventListener('click', () => {
+      setExpanded(bookExpand.dataset.expanded !== 'true');
+    });
+    document.addEventListener('click', (e) => {
+      if (bookExpand.dataset.expanded === 'true' && !e.target.closest('#book-expand')) setExpanded(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && bookExpand.dataset.expanded === 'true') {
+        setExpanded(false);
+        platformsToggle.focus();
+      }
+    });
+  }
 
   function updateMessage() {
     const inVal = checkin.value || 'flexible dates';

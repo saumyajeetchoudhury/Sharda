@@ -21,15 +21,15 @@ export function heroEdgeScene(gsap, ScrollTrigger) {
 export function interludeScene(gsap, SplitText) {
   const suite = document.getElementById('suite');
   if (!suite) return;
-  const shot = (file, cls) => `<figure class="interlude__arch ${cls}"><img class="editorial-photo" src="../renders/${file}" alt="" loading="lazy" /></figure>`;
+  const shot = (file, cls) => `<figure class="interlude__arch ${cls}"><img class="editorial-photo" src="../photos/${file}" alt="" loading="lazy" /></figure>`;
   let wheel = '';
   [190, 150, 96].forEach((r, i) => { wheel += rosette(200, 200, r, 16 - i * 4) + `<circle cx="200" cy="200" r="${r + 6}"/>`; });
   suite.insertAdjacentHTML('beforebegin', `<section class="interlude" aria-label="About the suite">
     ${svg('ornament interlude__wheel', '0 0 400 400', wheel)}
-    ${shot('chambre-c.webp', 'interlude__arch--l')}
+    ${shot('chambre-bed-to-lounge.webp', 'interlude__arch--l')}
     <p class="interlude__text">Tall green doors. Painted terracotta arches. Cool terrazzo underfoot, and afternoon sun falling through wrought-iron grilles.</p>
-    ${shot('salon-a.webp', 'interlude__arch--r')}
-    <p class="interlude__tag">Design visualisation · Interiors by STHIRA Studio</p>
+    ${shot('salon-vaulted-ceiling.webp', 'interlude__arch--r')}
+    <p class="interlude__tag">Interiors by STHIRA Studio</p>
   </section>`);
   const section = document.querySelector('.interlude');
   const through = { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 0.6 };
@@ -58,7 +58,7 @@ function headingScene(gsap, SplitText) {
       scrollTrigger: { trigger: title, start: 'top 90%', once: true }
     });
   });
-  const soft = '.french-kicker, .section-lead:not(#rhythm-summary), .stay-form .field, .stay-actions';
+  const soft = '.french-kicker, .section-lead:not(#rhythm-summary), .stay-form .field';
   document.querySelectorAll(soft).forEach((el) => {
     if (el.closest('.room-editorial')) return;
     gsap.from(el, { y: 36, autoAlpha: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 94%', once: true } });

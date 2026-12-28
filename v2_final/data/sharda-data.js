@@ -11,121 +11,109 @@ export const SHARDA_LOCATION = {
 };
 
 export const BOOKING_CONFIG = {
-  whatsappNumber: '919000000000', // TODO: Replace with host WhatsApp number (digits only)
-  airbnbUrl: 'https://www.airbnb.com/', // TODO: Replace with live Airbnb listing URL
+  whatsappNumber: '919078988461',
+  primaryPhone: '+91 90789 88461',
+  primaryPhoneHref: 'tel:+919078988461',
+  secondaryPhone: '+91 96922 51164',
+  secondaryPhoneHref: 'tel:+919692251164',
+  airbnbUrl: 'https://www.airbnb.co.in/rooms/1847913619338010608?adults=1&s=67&unique_share_id=859a544e-5d1e-4687-8dc0-ded8e936a218',
+  bookingUrl: 'https://www.booking.com/Share-85nhDC',
+  agodaUrl: 'https://www.agoda.com/sharda/hotel/bhubaneswar-in.html',
   addressLabel: 'Unit 4, Madhusudan Nagar, Bhubaneswar, Odisha 751022'
 };
 
 export const GALLERY_PHOTOS = [
   {
-    id: 'bed-west',
+    id: 'chambre-bed',
     room: 'chambre',
     roomLabel: 'La Chambre',
-    title: 'Morning light through wrought-iron grilles',
-    file: 'Bed_westwall.jpeg',
-    src: photoUrl('Bed_westwall.jpeg'),
-    orientation: 'landscape',
+    title: 'Sage stripes & queen bed',
+    file: 'chambre-striped-bed.webp',
+    src: photoUrl('chambre-striped-bed.webp'),
+    orientation: 'portrait',
     featuredArch: true
   },
   {
-    id: 'main-chamber',
-    room: 'chambre',
-    roomLabel: 'La Chambre',
-    title: 'The full chamber—sofa, bed and study beyond',
-    file: 'Mainchamber_North.jpeg',
-    src: photoUrl('Mainchamber_North.jpeg'),
-    orientation: 'landscape'
-  },
-  {
-    id: 'sitting-east',
+    id: 'salon-vault',
     room: 'salon',
     roomLabel: 'Le Salon',
-    title: 'Terracotta arch niche & botanical green doors',
-    file: 'Sittingarea_Eastwall.jpeg',
-    src: photoUrl('Sittingarea_Eastwall.jpeg'),
-    orientation: 'landscape',
+    title: 'Green barrel-vaulted salon',
+    file: 'salon-vaulted-ceiling.webp',
+    src: photoUrl('salon-vaulted-ceiling.webp'),
+    orientation: 'portrait',
     featuredArch: true
   },
   {
-    id: 'sitting-south',
-    room: 'salon',
-    roomLabel: 'Le Salon',
-    title: 'Corner shelves, tripod lamp & terrazzo floor',
-    file: 'SittingArea_SouthWall.jpeg',
-    src: photoUrl('SittingArea_SouthWall.jpeg'),
-    orientation: 'landscape'
-  },
-  {
-    id: 'sitting-west',
-    room: 'salon',
-    roomLabel: 'Le Salon',
-    title: 'Lounging nook beside the green-framed windows',
-    file: 'Sittingarea_westwall.jpeg',
-    src: photoUrl('Sittingarea_westwall.jpeg'),
-    orientation: 'landscape'
-  },
-  {
-    id: 'south-wall',
-    room: 'salon',
-    roomLabel: 'Le Salon',
-    title: 'Evening stillness across the sitting area',
-    file: 'Southwall.jpeg',
-    src: photoUrl('Southwall.jpeg'),
-    orientation: 'landscape'
-  },
-  {
-    id: 'bed-workstation',
+    id: 'chambre-full',
     room: 'chambre',
     roomLabel: 'La Chambre',
-    title: 'Queen bed & quiet study corner',
-    file: 'Bed_wrokingstattion_northwall.jpeg',
-    src: photoUrl('Bed_wrokingstattion_northwall.jpeg'),
-    orientation: 'landscape'
-  },
-  {
-    id: 'north-wall-full',
-    room: 'chambre',
-    roomLabel: 'La Chambre',
-    title: 'Vertical sage stripes & wardrobe alcove',
-    file: 'Northwall Full.jpeg',
-    src: photoUrl('Northwall Full.jpeg'),
-    orientation: 'landscape'
-  },
-  {
-    id: 'workstation-pantry',
-    room: 'chambre',
-    roomLabel: 'La Chambre',
-    title: 'Dedicated desk & morning tea pantry',
-    file: 'Workstation_pantry_eastwal.jpeg',
-    src: photoUrl('Workstation_pantry_eastwal.jpeg'),
-    orientation: 'landscape'
-  },
-  {
-    id: 'bath-wide',
-    room: 'bain',
-    roomLabel: 'La Salle de Bain',
-    title: 'Deep emerald tiles, soaking tub & basin',
-    file: 'toiletBathtub&washbasin, East.jpeg',
-    src: photoUrl('toiletBathtub&washbasin, East.jpeg'),
-    orientation: 'landscape'
-  },
-  {
-    id: 'bath-vertical',
-    room: 'bain',
-    roomLabel: 'La Salle de Bain',
-    title: 'Louvred light above the soaking tub',
-    file: 'Bathtubvertical_east_wall.jpeg',
-    src: photoUrl('Bathtubvertical_east_wall.jpeg'),
+    title: 'Bedroom, lounge & desk',
+    file: 'chambre-full-view.webp',
+    src: photoUrl('chambre-full-view.webp'),
     orientation: 'portrait'
   },
   {
-    id: 'shower-vertical',
+    id: 'salon-armchairs',
+    room: 'salon',
+    roomLabel: 'Le Salon',
+    title: 'Armchairs by the window',
+    file: 'salon-armchairs-window.webp',
+    src: photoUrl('salon-armchairs-window.webp'),
+    orientation: 'portrait'
+  },
+  {
+    id: 'chambre-niche',
+    room: 'chambre',
+    roomLabel: 'La Chambre',
+    title: 'Ochre corner shelf & sofa',
+    file: 'chambre-corner-niche.webp',
+    src: photoUrl('chambre-corner-niche.webp'),
+    orientation: 'portrait'
+  },
+  {
+    id: 'bain-overview',
     room: 'bain',
     roomLabel: 'La Salle de Bain',
-    title: 'Rain shower & botanical tilework',
-    file: 'shower&toilet_Northwall.jpeg',
-    src: photoUrl('shower&toilet_Northwall.jpeg'),
+    title: 'Shower panel & soaking tub',
+    file: 'bain-full-overview.webp',
+    src: photoUrl('bain-full-overview.webp'),
     orientation: 'portrait'
+  },
+  {
+    id: 'salon-doorway',
+    room: 'salon',
+    roomLabel: 'Le Salon',
+    title: 'Scalloped green doorway',
+    file: 'salon-scalloped-doorway.webp',
+    src: photoUrl('salon-scalloped-doorway.webp'),
+    orientation: 'portrait'
+  },
+  {
+    id: 'chambre-view',
+    room: 'chambre',
+    roomLabel: 'La Chambre',
+    title: 'Bed looking to the lounge',
+    file: 'chambre-bed-to-lounge.webp',
+    src: photoUrl('chambre-bed-to-lounge.webp'),
+    orientation: 'portrait'
+  },
+  {
+    id: 'bain-vanity',
+    room: 'bain',
+    roomLabel: 'La Salle de Bain',
+    title: 'Corner basin & mirror',
+    file: 'bain-vanity-mirror.webp',
+    src: photoUrl('bain-vanity-mirror.webp'),
+    orientation: 'portrait'
+  },
+  {
+    id: 'exterior-facade',
+    room: 'exterior',
+    roomLabel: 'Exterior',
+    title: 'Sharda entrance at dusk',
+    file: 'exterior-facade-evening.webp',
+    src: photoUrl('exterior-facade-evening.webp'),
+    orientation: 'landscape'
   }
 ];
 
@@ -133,73 +121,104 @@ export const SUITE_ROOMS = {
   salon: {
     id: 'salon',
     frenchLabel: 'Le Salon',
-    title: 'The Drawing & Sitting Room',
+    title: 'The Vaulted Green Room',
     description:
-      'Step through tall botanical-green panelled doors onto cool terrazzo underfoot. Painted terracotta arches warm the walls while afternoon sun filters through wrought-iron grilles.',
+      'A high barrel-vaulted ceiling painted deep green rises above speckled terrazzo floors. Slipcovered armchairs, a round drum table, and green-framed barred windows frame a quiet reading room behind scalloped green doors.',
     angles: [
       {
-        id: 'sitting-east',
-        label: 'Arch & Doors',
-        src: photoUrl('Sittingarea_Eastwall.jpeg'),
-        alt: 'Sitting area facing terracotta arch niche and green panelled doors',
+        id: 'salon-vault',
+        label: 'Vault & Seating',
+        src: photoUrl('salon-vaulted-ceiling.webp'),
+        alt: 'High green barrel-vaulted sitting room with ceiling fan, bookshelf, brown drum table, armchairs, and barred green window',
         hotspots: [
           {
-            x: 56,
-            y: 35,
-            tag: 'Architectural Echo',
-            title: 'Painted Terracotta Arch',
-            desc: 'Echoing temple niches and Parisian arcades, this warm ochre-terracotta arch anchors the evening lounge.'
+            x: 30,
+            y: 31,
+            h: 'mid',
+            v: 'below',
+            tight: true,
+            tag: 'Ceiling',
+            title: 'Green Barrel Vault',
+            desc: 'A deep green barrel-vaulted ceiling lifts the room overhead, paired with a white ceiling fan and recessed light.'
           },
           {
-            x: 29,
-            y: 44,
-            tag: 'Joinery',
-            title: 'Sage Panelled Doors',
-            desc: 'Classic arched-panel doors painted in Sharda’s signature botanical green, separating quiet zones.'
+            x: 64,
+            y: 49,
+            tag: 'Window',
+            title: 'Green-Framed Window',
+            desc: 'Traditional iron-barred casement window painted green, softened with patterned cream curtains.'
           },
           {
-            x: 11,
-            y: 46,
-            tag: 'Beyond',
-            title: 'Study & Pantry Alcove',
-            desc: 'Tucked gently to the side so work and morning tea never intrude on your rest.'
+            x: 15,
+            y: 58,
+            tag: 'Reading Corner',
+            title: 'Open Bookshelf',
+            desc: 'A tall white five-shelf bookcase stocked with paperbacks and travel reading beside the drawn curtain.'
+          },
+          {
+            x: 34,
+            y: 74,
+            tag: 'Centrepiece',
+            title: 'Round Drum Table',
+            desc: 'A low upholstered brown drum table with a wooden top resting on speckled terrazzo flooring.'
           }
         ]
       },
       {
-        id: 'sitting-south',
-        label: 'Corner Lounge',
-        src: photoUrl('SittingArea_SouthWall.jpeg'),
-        alt: 'Sitting area looking toward corner shelves, floor lamp, and sofa',
+        id: 'salon-armchairs',
+        label: 'Armchairs & Window',
+        src: photoUrl('salon-armchairs-window.webp'),
+        alt: 'Pair of dark slipcovered armchairs with cream pillows beside a green window, open doorway, and round coffee table',
         hotspots: [
           {
-            x: 45,
-            y: 50,
-            tag: 'Evening Glow',
-            title: 'Linen Tripod Lamp',
-            desc: 'Warm ambient reading light for unhurried evenings with an Odia travelogue or cup of chai.'
+            x: 27,
+            y: 22,
+            tag: 'Window',
+            title: 'Green Barred Window',
+            desc: 'Deep-set green wooden window frames with horizontal iron grilles and cream curtains drawn inside.'
           },
           {
             x: 74,
-            y: 34,
-            tag: 'Craft Detail',
-            title: 'Curved Corner Niche',
-            desc: 'Hand-finished corner shelving framed by green-grilled windows.'
+            y: 47,
+            tag: 'Seating',
+            title: 'Slipcovered Armchairs',
+            desc: 'Two wide dark brown slipcovered armchairs finished with textured cream cushions and dark seat pads.'
+          },
+          {
+            x: 79,
+            y: 69,
+            tag: 'Table',
+            title: 'World Atlas & Table',
+            desc: 'A timber-topped round drum table holding a large illustrated atlas and smaller paperback.'
           }
         ]
       },
       {
-        id: 'sitting-west',
-        label: 'Window Side',
-        src: photoUrl('Sittingarea_westwall.jpeg'),
-        alt: 'Sofa beside green-framed wrought-iron windows',
+        id: 'salon-doorway',
+        label: 'Scalloped Doorway',
+        src: photoUrl('salon-scalloped-doorway.webp'),
+        alt: 'Scalloped green border framing an open panelled green door looking through to the main chamber',
         hotspots: [
           {
-            x: 52,
-            y: 55,
-            tag: 'Materials',
-            title: 'Terrazzo & Soft Seating',
-            desc: 'Traditional speckled terrazzo floors keep the room naturally cool through Bhubaneswar’s afternoons.'
+            x: 50,
+            y: 8,
+            tag: 'Detail',
+            title: 'Scalloped Green Trim',
+            desc: 'A hand-painted green scalloped motif frames the doorway jambs and lintel.'
+          },
+          {
+            x: 62,
+            y: 42,
+            tag: 'Joinery',
+            title: 'Green Panelled Door',
+            desc: 'A tall solid door with vertical grooving and matte black handle opening straight into the sitting room.'
+          },
+          {
+            x: 47,
+            y: 50,
+            tag: 'Layout',
+            title: 'Through-View Corridor',
+            desc: 'Looking past the doorway and terrazzo floor into the main chamber beyond.'
           }
         ]
       }
@@ -210,71 +229,128 @@ export const SUITE_ROOMS = {
     frenchLabel: 'La Chambre',
     title: 'The Main Chamber & Study',
     description:
-      'Vertical sage stripes climb the wall beside a solid teak headboard. At the far end, a dedicated workstation and discreet pantry let slow travellers settle in for days or weeks.',
+      'Vertical sage stripes rise across the wall and ceiling beside a dark slatted headboard and bedside sconces. The open room pairs a sofa corner, wall-mounted TV on an ochre arch, and a curved wall desk by the green door.',
     angles: [
       {
-        id: 'main-chamber',
-        label: 'Full Sweep',
-        src: photoUrl('Mainchamber_North.jpeg'),
-        alt: 'Wide view of bedroom, sofa, queen bed, and study desk',
+        id: 'chambre-bed',
+        label: 'Bed & Stripes',
+        src: photoUrl('chambre-striped-bed.webp'),
+        alt: 'Queen bed with dark slatted headboard and beige quilt centered beneath drawn cream curtains and sage-striped wall',
         hotspots: [
           {
-            x: 41,
-            y: 39,
-            tag: 'Rest',
-            title: 'Teak Queen Bed',
-            desc: 'Positioned beside tall green-grilled windows for soft morning light and cross-breeze.'
+            x: 42,
+            y: 15,
+            tag: 'Wall Paint',
+            title: 'Sage Vertical Stripes',
+            desc: 'Alternating pale sage and cream stripes run up the headboard wall and continue across the ceiling.'
           },
           {
-            x: 69,
-            y: 36,
-            tag: 'Remote Work',
-            title: 'Ergonomic Study Corner',
-            desc: 'Curved desk, overhead shelving, and dedicated power outlets for focused mornings.'
+            x: 52,
+            y: 55,
+            tag: 'Rest',
+            title: 'Slatted Wood Headboard',
+            desc: 'Dark vertical-slat wooden headboard dressed with two pillows and a quilted beige bedspread.'
           },
+          {
+            x: 89,
+            y: 46,
+            tag: 'Lighting',
+            title: 'Bedside Wall Sconces',
+            desc: 'Matching glass globe wall lamps mounted on warm wood brackets beside bedside switchboards.'
+          }
+        ]
+      },
+      {
+        id: 'chambre-wide',
+        label: 'Wide View',
+        src: photoUrl('chambre-sofa-bed-wide.webp'),
+        alt: 'Wide view of the main chamber showing tripod lamp, dark sofa, glass coffee table, green window, arched mirror, queen bed, and wardrobe',
+        hotspots: [
           {
             x: 19,
-            y: 55,
-            tag: 'Lounge',
-            title: 'Morning Coffee Sofa',
-            desc: 'Deep cushioned seating facing the terrazzo floor and breezy windows.'
-          }
-        ]
-      },
-      {
-        id: 'bed-west',
-        label: 'Bed & Stripes',
-        src: photoUrl('Bed_westwall.jpeg'),
-        alt: 'Queen bed centered under green-grilled window and vertical sage stripes',
-        hotspots: [
-          {
-            x: 50,
-            y: 26,
-            tag: 'Parisian Nod',
-            title: 'Vertical Sage Stripes & Grille',
-            desc: 'Hand-painted botanical stripes frame the traditional wrought-iron window grille.'
-          }
-        ]
-      },
-      {
-        id: 'workstation-pantry',
-        label: 'Study & Pantry',
-        src: photoUrl('Workstation_pantry_eastwal.jpeg'),
-        alt: 'Built-in pantry cabinetry and workstation desk',
-        hotspots: [
-          {
-            x: 28,
-            y: 58,
-            tag: 'Morning Ritual',
-            title: 'Private Pantry Counter',
-            desc: 'Neat storage and counter space for your kettle, morning tea, and local snacks.'
+            y: 29,
+            tag: 'Window',
+            title: 'Green Grilled Window',
+            desc: 'Three-panel green window fitted with fine mesh and framed by cream curtains above the sofa.'
           },
           {
-            x: 68,
-            y: 56,
+            x: 23,
+            y: 54,
+            tag: 'Lounge',
+            title: 'Sofa & Coffee Table',
+            desc: 'A dark three-seat sofa with cream cushions paired with a carved cream-base glass coffee table.'
+          },
+          {
+            x: 47,
+            y: 41,
+            tag: 'Accent',
+            title: 'Arched Floor Mirror',
+            desc: 'A tall slim-framed arched mirror leaning between the seating area and the bedside.'
+          },
+          {
+            x: 83,
+            y: 37,
+            tag: 'Storage',
+            title: 'Built-In Wardrobe',
+            desc: 'Tall white double-door wardrobe with slim side shelves tucked beside the queen bed.'
+          }
+        ]
+      },
+      {
+        id: 'chambre-tv',
+        label: 'TV & Arch',
+        src: photoUrl('chambre-tv-arch.webp'),
+        alt: 'Wall-mounted TV over a painted ochre arch and white floating console, with glass coffee table, sofa, green doorway, and tripod lamp',
+        hotspots: [
+          {
+            x: 20,
+            y: 40,
+            tag: 'Media Wall',
+            title: 'TV & Ochre Arch',
+            desc: 'A flat-screen TV mounted over a painted warm ochre arch above a slim white floating console.'
+          },
+          {
+            x: 61,
+            y: 45,
+            tag: 'Lighting',
+            title: 'Wooden Tripod Lamp',
+            desc: 'A slender wooden tripod floor lamp with a cream shade standing beside the doorway.'
+          },
+          {
+            x: 52,
+            y: 39,
+            tag: 'Connection',
+            title: 'Hall to Le Salon',
+            desc: 'Curtained doorway revealing the green panelled doors leading through to the vaulted sitting room.'
+          }
+        ]
+      },
+      {
+        id: 'chambre-desk',
+        label: 'Study Desk',
+        src: photoUrl('chambre-study-desk.webp'),
+        alt: 'Curved white wall-mounted desk with black and cream rolling chair, round gear wall clock, overhead shelf, and green panelled door',
+        hotspots: [
+          {
+            x: 38,
+            y: 28,
+            tag: 'Detail',
+            title: 'Open-Gear Wall Clock',
+            desc: 'A round brown wall clock with exposed decorative brass-toned gears and raised numerals.'
+          },
+          {
+            x: 32,
+            y: 61,
             tag: 'Workspace',
-            title: 'Quiet Desk & Storage',
-            desc: 'Set away from the bed so workdays stay tidy and evenings stay restful.'
+            title: 'Curved Wall Desk',
+            desc: 'A built-in curved white desktop with wall sockets, overhead shelf, and padded rolling chair.'
+          },
+          {
+            x: 84,
+            y: 45,
+            tag: 'Joinery',
+            title: 'Green Panelled Door',
+            desc: 'Arched-panel door painted forest green with matte black hardware, right beside the desk.'
           }
         ]
       }
@@ -285,27 +361,95 @@ export const SUITE_ROOMS = {
     frenchLabel: 'La Salle de Bain',
     title: 'The Botanical Bath',
     description:
-      'Clad floor-to-ceiling in deep forest-green tiles with a louvred window letting in dappled daylight—designed for long, unhurried soaks after temple walks.',
+      'Dark green rectangular tiles line the lower walls around a brushed-steel shower panel, built-in soaking tub with a grey-veined apron, green slatted window, and compact mirror vanity.',
     angles: [
       {
-        id: 'bath-wide',
-        label: 'Soaking Tub',
-        src: photoUrl('toiletBathtub&washbasin, East.jpeg'),
-        alt: 'Bathroom with green tiles, soaking bathtub, and vanity basin',
+        id: 'bain-overview',
+        label: 'Full Overview',
+        src: photoUrl('bain-full-overview.webp'),
+        alt: 'Bathroom overview with wall geyser, stainless shower tower, dark green tiles, toilet, tub, green slatted window, and corner basin',
         hotspots: [
           {
-            x: 52,
-            y: 56,
-            tag: 'Unwind',
-            title: 'Full-Length Soaking Tub',
-            desc: 'Marble-clad alcove tub beneath a green louvred window for quiet evening baths.'
+            x: 15,
+            y: 50,
+            h: 'mid',
+            v: 'above',
+            tight: true,
+            tag: 'Shower',
+            title: 'Brushed-Steel Shower Panel',
+            desc: 'Tall stainless multi-jet shower column mounted against deep green rectangular wall tiles.'
           },
           {
-            x: 81,
-            y: 44,
+            x: 66,
+            y: 69,
+            tag: 'Bathtub',
+            title: 'Built-In Soaking Tub',
+            desc: 'Full-length white soaking tub with grey-veined apron cladding and a cushioned headrest.'
+          },
+          {
+            x: 79,
+            y: 49,
+            tag: 'Daylight',
+            title: 'Green Slatted Window',
+            desc: 'Horizontal slatted privacy window painted green, bringing ventilation and light above the tub.'
+          }
+        ]
+      },
+      {
+        id: 'bain-tub',
+        label: 'Soaking Tub',
+        src: photoUrl('bain-soaking-tub.webp'),
+        alt: 'Close view of the built-in soaking tub with grey-veined apron, green tilework, wall tap, exhaust ventilator, and green slatted window',
+        hotspots: [
+          {
+            x: 60,
+            y: 62,
+            tag: 'Tub',
+            title: 'Soaking Tub & Faucet',
+            desc: 'Deep white tub set flush beneath dark green tiles with a black contoured headrest and chrome wall tap.'
+          },
+          {
+            x: 82,
+            y: 29,
+            tag: 'Ventilation',
+            title: 'Slatted Privacy Window',
+            desc: 'Tall recessed window fitted with closely spaced horizontal slats painted deep green.'
+          },
+          {
+            x: 22,
+            y: 18,
+            tag: 'Airflow',
+            title: 'Ventilator & Louvres',
+            desc: 'Upper-wall exhaust fan paired with frosted glass louvres to keep steam moving out.'
+          }
+        ]
+      },
+      {
+        id: 'bain-vanity',
+        label: 'Vanity & Mirror',
+        src: photoUrl('bain-vanity-mirror.webp'),
+        alt: 'Corner bathroom vanity with white square basin, dark cabinet, glass shelf, rectangular mirror, overhead light, soap dispenser, and towel ring',
+        hotspots: [
+          {
+            x: 34,
+            y: 28,
             tag: 'Vanity',
-            title: 'Washbasin & Storage',
-            desc: 'Crisp ceramic basin paired with warm walnut-toned cabinetry.'
+            title: 'Framed Mirror & Light',
+            desc: 'Wall-mounted rectangular mirror lit from above by a slim LED bar, with a glass toiletry shelf below.'
+          },
+          {
+            x: 42,
+            y: 63,
+            tag: 'Storage',
+            title: 'Square Basin & Cabinet',
+            desc: 'Compact white ceramic sink with chrome mixer tap atop a two-door dark-toned cabinet.'
+          },
+          {
+            x: 56,
+            y: 42,
+            tag: 'Fixtures',
+            title: 'Wall Soap Dispenser',
+            desc: 'Neat wall-mounted dispenser and chrome towel ring fitted straight onto the dark green tilework.'
           }
         ]
       }
@@ -450,7 +594,7 @@ export const HOUSE_FAQ = [
   { q: 'What is in the pantry?', a: 'A private pantry counter with storage for tea, coffee and local snacks. Message us if you would like to know exactly what is set out for your stay.' },
   { q: 'Can I work from the suite?', a: 'Yes. A curved desk with overhead shelving and dedicated power outlets sits apart from the bed. For video calls or a specific connection need, message us before you book and we will confirm.' },
   { q: 'What time can I arrive and leave?', a: 'We agree arrival and departure times with each guest. Tell us your plans when you enquire and we will confirm.' },
-  { q: 'How do I book?', a: 'Use Plan Your Stay below to compose a WhatsApp note, or book through Airbnb.' }
+  { q: 'How do I book?', a: 'Use Plan Your Stay below to compose a WhatsApp note, call us directly, or book through Airbnb, Booking.com, or Agoda.' }
 ];
 
 export const GUEST_WORDS = [
@@ -473,9 +617,9 @@ export const GUEST_DESK = {
   uploadPreset: 'sharda-guest', // unsigned upload preset
   maxPerDay: 3,
   host: [
-    { photoId: 'bed-west', caption: 'Morning light, west wall', fx: 0.05, fy: 0.2, r: -5 },
-    { photoId: 'sitting-east', caption: 'The terracotta niche', fx: 0.72, fy: 0.14, r: 4 },
-    { photoId: 'sitting-south', caption: 'Tripod lamp corner', fx: 0.38, fy: 0.55, r: -2 }
+    { photoId: 'chambre-bed', caption: 'Sage stripes & bed', fx: 0.05, fy: 0.2, r: -5 },
+    { photoId: 'salon-vault', caption: 'Vaulted green salon', fx: 0.72, fy: 0.14, r: 4 },
+    { photoId: 'exterior-facade', caption: 'Entrance at dusk', fx: 0.38, fy: 0.55, r: -2 }
   ],
   approved: [] // { src: 'https://…', caption: '…', who: 'Meera, Kolkata' }
 };
@@ -493,6 +637,6 @@ export const CHRONICLES = {
   formEndpoint: 'https://formspree.io/f/mjyrarnz',
   maxPhotos: 6,
   maxPerDay: 2,
-  houseIds: ['bed-west', 'sitting-east', 'sitting-south'],
+  houseIds: ['chambre-bed', 'salon-vault', 'bain-overview'],
   pages: []
 };

@@ -1,5 +1,5 @@
 // "Tarakasi Drafting" — Hero and Suite choreography
-import { heroEdgeScene, interludeScene, lowerScenes, staticRhythm } from './scenes.js?v=8';
+import { heroEdgeScene, interludeScene, lowerScenes, staticRhythm } from './scenes.js?v=10';
 import { dancerOrnament, introDrawing, doorDrawing, portalArch } from './ornaments.js';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -69,17 +69,18 @@ function heroScene(gsap, SplitText, hero, frame) {
       .fromTo(intro.querySelectorAll(SHAPES), { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.8, stagger: { amount: 0.25 } }, 0)
       .to(intro, { autoAlpha: 0, scale: 1.12, duration: 0.45, ease: 'power2.in' }, 1.05)
       .add(() => intro.remove(), 1.5);
-    start = 0.9;
-    const skip = () => { if (tl.time() < 1.5) tl.seek(1.5, false); };
+    // Start hero content reveal right as the loading intro clears so nothing animates unseen behind it
+    start = 1.4;
+    const skip = () => { if (tl.time() < 1.5) tl.progress(1, false); };
     ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((e) =>
       window.addEventListener(e, skip, { once: true, passive: true }));
   }
 
   const words = SplitText && title ? new SplitText(title, { type: 'words' }).words : [title];
-  tl.from(words, { y: 34, rotation: 4, autoAlpha: 0, duration: 0.7, stagger: 0.06 }, start)
-    .from('.hero__eyebrow, .hero__journal, .hero__actions', { y: 18, autoAlpha: 0, duration: 0.6, stagger: 0.12 }, start + 0.25)
+  tl.from(words, { y: 34, rotation: 4, autoAlpha: 0, duration: 0.7, stagger: 0.06, clearProps: 'transform,opacity,visibility' }, start)
+    .from('.hero__eyebrow, .hero__journal, .hero__actions', { y: 18, autoAlpha: 0, duration: 0.6, stagger: 0.12, clearProps: 'transform,opacity,visibility' }, start + 0.22)
     .fromTo(lines, { drawSVG: '50% 50%' }, { drawSVG: '0% 100%', duration: 1.1, stagger: { amount: 0.9 } }, start + 0.1)
-    .from(frame.querySelector('img'), { autoAlpha: 0, duration: 0.9 }, start + 0.5);
+    .from(frame.querySelector('img'), { autoAlpha: 0, duration: 0.85, clearProps: 'opacity,visibility' }, start + 0.4);
 
   // Layers move at different speeds as the hero scrolls away
   const scrub = { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.5 };
