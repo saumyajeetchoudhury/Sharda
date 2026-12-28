@@ -182,41 +182,68 @@ function jaliField(gsap, section) {
   const mouse = { x: -999, y: -999 };
   let pointer = null;
   let gap = 46;
-  let w = 0; let h = 0; let visible = false;
+  let w = 0; let h = 0; let view = 0; let visible = false; let drawn = 0;
+  const STEPS = 10; // strokes are grouped by brightness and drawn together
   const size = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     w = section.clientWidth; h = section.clientHeight;
+    view = Math.min(h, window.innerHeight + 2);
     gap = window.innerWidth < 700 ? 52 : 46;
-    canvas.width = w * dpr; canvas.height = h * dpr;
+    canvas.width = w * dpr; canvas.height = view * dpr;
+    canvas.style.height = `${view}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   new ResizeObserver(size).observe(section);
+  window.addEventListener('resize', size);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(section);
   section.addEventListener('pointermove', (e) => { pointer = { x: e.clientX, y: e.clientY }; });
   section.addEventListener('pointerleave', () => { pointer = null; mouse.x = -999; mouse.y = -999; });
   gsap.ticker.add((time) => {
     if (!visible) return;
-    if (pointer) {
-      const r = section.getBoundingClientRect();
-      mouse.x = pointer.x - r.left; mouse.y = pointer.y - r.top;
-    }
-    ctx.clearRect(0, 0, w, h);
-    ctx.strokeStyle = '#d4b078';
-    for (let row = 0, y = 0; y < h + gap; row += 1, y += gap / 2) {
+    const r = section.getBoundingClientRect();
+    // the canvas is one screen tall and slides along with the part of the section on show
+    const off = Math.round(Math.max(0, Math.min(h - view, -r.top)));
+    const moved = off !== canvas.off;
+    if (!moved && time - drawn < 0.03) return;
+    drawn = time;
+    if (moved) { canvas.off = off; canvas.style.transform = `translateY(${off}px)`; }
+    if (pointer) { mouse.x = pointer.x - r.left; mouse.y = pointer.y - r.top; }
+    const paths = Array.from({ length: STEPS }, () => null);
+    const first = Math.max(0, Math.floor(off / (gap / 2)) - 1);
+    for (let row = first, y = first * gap / 2; y < off + view + gap; row += 1, y += gap / 2) {
       for (let x = row % 2 ? gap / 2 : 0; x < w + gap; x += gap) {
         const near = Math.max(0, 1 - Math.hypot(x - mouse.x, y - mouse.y) / 190);
         const wave = (Math.sin(x * 0.008 + y * 0.011 - time * 1.1) + 1) / 2;
         const s = 2 + wave * 3 + near * 13;
-        ctx.globalAlpha = 0.04 + wave * 0.1 + near * 0.5;
-        ctx.beginPath();
-        ctx.moveTo(x, y - s);
-        ctx.quadraticCurveTo(x, y, x + s, y);
-        ctx.quadraticCurveTo(x, y, x, y + s);
-        ctx.quadraticCurveTo(x, y, x - s, y);
-        ctx.quadraticCurveTo(x, y, x, y - s);
-        ctx.stroke();
+        const light = 0.04 + wave * 0.1 + near * 0.5;
+        const i = Math.min(STEPS - 1, Math.floor((light - 0.04) / 0.6 * STEPS * (light < 0.16 ? 2 : 1)));
+        const p = paths[i] || (paths[i] = { d: new Path2D(), sum: 0, n: 0 });
+        p.sum += light; p.n += 1;
+        const cy = y - off;
+        p.d.moveTo(x, cy - s);
+        p.d.quadraticCurveTo(x, cy, x + s, cy);
+        p.d.quadraticCurveTo(x, cy, x, cy + s);
+        p.d.quadraticCurveTo(x, cy, x - s, cy);
+        p.d.quadraticCurveTo(x, cy, x, cy - s);
       }
     }
+    ctx.clearRect(0, 0, w, view);
+    ctx.strokeStyle = '#d4b078';
+    paths.forEach((p) => { if (p) { ctx.globalAlpha = p.sum / p.n; ctx.stroke(p.d); } });
+  });
+}
+
+/* ---------- House rules: the folio unfolds and each icon is drawn by hand ---------- */
+function rulesScene(gsap) {
+  const card = document.querySelector('.rules-card');
+  if (!card) return;
+  gsap.fromTo(card, { rotationX: 24, y: 110, scale: 0.94, transformPerspective: 1400, transformOrigin: '50% 100%' },
+    { rotationX: 0, y: 0, scale: 1, ease: 'none', clearProps: 'transform', scrollTrigger: { trigger: card.parentElement, start: 'top 95%', end: 'top 35%', scrub: 0.6 } });
+  card.querySelectorAll('.rule-item').forEach((item, i) => {
+    const tl = gsap.timeline({ delay: (i % 2) * 0.12, scrollTrigger: { trigger: item, start: 'top 102%', once: true } });
+    tl.from(item.querySelector('.rule-item__icon'), { scale: 0, rotation: -120, duration: 0.8, ease: 'back.out(1.6)', clearProps: 'transform' })
+      .fromTo(item.querySelectorAll('.rule-item__icon svg *'), { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.9, stagger: 0.08, ease: 'power2.inOut' }, 0.15)
+      .from(item.querySelector('.rule-item__body'), { x: 26, autoAlpha: 0, duration: 0.7, ease: 'power3.out', clearProps: 'transform' }, 0.1);
   });
 }
 
@@ -275,6 +302,7 @@ export function lowerScenes(gsap, ScrollTrigger, SplitText) {
   rhythmScene(gsap);
   jaliField(gsap, document.getElementById('explore'));
   jaliField(gsap, document.getElementById('rhythm'));
+  rulesScene(gsap);
   closingScene(gsap, SplitText);
   chrome(gsap, ScrollTrigger);
 }

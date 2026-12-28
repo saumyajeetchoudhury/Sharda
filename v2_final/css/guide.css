@@ -1,0 +1,96 @@
+/* The dancing guide, the filigree cursor and the lamp in the hero */
+
+/* ---------- Dancer ---------- */
+.guide-figure { position: fixed; top: 0; left: 0; z-index: 392; pointer-events: none; transform-origin: 0 0; will-change: transform; transition: opacity 0.3s; }
+.guide-figure.is-away { opacity: 0; }
+
+/* her line drawing empties from the feet up as she takes on colour, then stays behind as a faint imprint */
+.hero-dancer-frame img, .mascot-divider img {
+  --wipe: 0%;
+  -webkit-mask-image: linear-gradient(to top, transparent var(--wipe), #000 calc(var(--wipe) + 5%));
+  mask-image: linear-gradient(to top, transparent var(--wipe), #000 calc(var(--wipe) + 5%));
+  transition: opacity 0.7s;
+}
+.hero-dancer-frame img { animation: none; }
+.hero-dancer-frame img.is-imprint, #rhythm .mascot-divider img.is-imprint { -webkit-mask-image: none; mask-image: none; opacity: 0.1; }
+
+/* ---------- What she says ---------- */
+.guide-note {
+  position: fixed; top: 0; left: 0; z-index: 393; width: max-content; max-width: 264px;
+  padding: 0.85rem 1.05rem 0.7rem; background: var(--cream-card); color: var(--ink);
+  border: 1px solid var(--brass); border-radius: 18px 18px 4px 4px;
+  box-shadow: 0 14px 34px -16px rgba(15, 29, 22, 0.55);
+  opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0s 0.35s;
+}
+.guide-note.is-on { opacity: 1; visibility: visible; transition: opacity 0.35s; }
+.guide-note[data-side='right'] { border-radius: 18px 18px 18px 4px; }
+.guide-note[data-side='left'] { border-radius: 18px 18px 4px 18px; }
+.guide-note__text { margin: 0; font-family: var(--font-display); font-size: 1.16rem; font-weight: 500; line-height: 1.28; text-wrap: pretty; }
+.guide-note__text span { opacity: 0; animation: guide-word 0.4s var(--ease-editorial) forwards; white-space: pre-wrap; }
+@keyframes guide-word { from { opacity: 0; } to { opacity: 1; } }
+.guide-note__row { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.35rem; flex-wrap: wrap; row-gap: 0; }
+.guide-note button { min-height: 32px; padding: 0; border: 0; background: none; cursor: pointer; font-family: var(--font-body); font-size: 0.84rem; color: var(--brass-ink); white-space: nowrap; text-decoration: underline; text-decoration-color: var(--brass-hairline); text-underline-offset: 4px; }
+.guide-note button:hover { color: var(--emerald); text-decoration-color: currentColor; }
+.guide-note__rest { opacity: 0.85; }
+.guide-note button:focus-visible, .guide-recall:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+
+.guide-recall {
+  position: fixed; right: 18px; bottom: 18px; z-index: 393; width: 60px; height: 60px; padding: 0; cursor: pointer;
+  border: 1px solid var(--brass); border-radius: 50%;
+  background:
+    radial-gradient(circle at 29.3px 28.4px, #1a1512 2.1px, transparent 2.6px),
+    radial-gradient(circle at 43.7px 30.7px, #1a1512 1.8px, transparent 2.3px),
+    url('../../assets/dancer-atlas.webp?v=1') -229px -36px / 345px auto no-repeat, var(--cream-card);
+  box-shadow: 0 10px 24px -12px rgba(15, 29, 22, 0.7);
+  transform: scale(0); visibility: hidden; transition: transform 0.45s var(--ease-editorial), visibility 0s 0.45s;
+}
+.guide-recall.is-on { transform: none; visibility: visible; transition: transform 0.45s var(--ease-editorial) 0.25s; }
+.guide-recall.is-on:hover { transform: scale(1.08); transition-delay: 0s; }
+
+@media (max-width: 760px) {
+  .guide-note { max-width: 200px; padding: 0.6rem 0.8rem 0.4rem; }
+  .guide-note__text { font-size: 1.02rem; }
+  .guide-note button { min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .guide-figure, .guide-note, .guide-recall { display: none; } }
+@media print { .guide-figure, .guide-note, .guide-recall, .fx-layer { display: none; } }
+
+/* ---------- Cursor ---------- */
+.fx-layer { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 9989; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+  .has-cursor, .has-cursor * { cursor: none !important; }
+  .has-cursor dialog, .has-cursor dialog * { cursor: auto !important; } /* native dialogs sit above the drawn cursor */
+  .has-cursor :is(input, textarea, select, option) { cursor: auto !important; }
+}
+.has-cursor { --cur: #96702f; }
+.has-cursor.cursor-on-dark { --cur: #e3c085; }
+.has-cursor .cursor-dot { width: 8px; height: 8px; background: var(--cur); transition: opacity 0.2s, background-color 0.25s; }
+.has-cursor :is(.cursor-ring, .cursor-ring.is-hover) { width: 60px; height: 60px; border: 0; background: none; display: grid; place-items: center; transition: opacity 0.25s; }
+.cursor-ring svg { width: 60px; height: 60px; overflow: visible; fill: none; stroke: var(--cur); stroke-width: 1.2; transform: scale(0.8); transition: transform 0.45s var(--ease-editorial), stroke 0.25s; }
+.cursor-ring svg path { opacity: 0; scale: 0.2; transition: opacity 0.25s, scale 0.45s var(--ease-editorial); }
+.cursor-ring.is-hover svg { transform: scale(1) rotate(45deg); }
+.cursor-ring.is-hover svg path { opacity: 1; scale: 1; }
+.cursor-ring.is-down svg { transform: scale(0.72) rotate(90deg); }
+.cursor-ring span { position: absolute; top: 100%; padding: 0.1rem 0.55rem; border-radius: 99px; background: var(--emerald-deep); color: var(--ivory); font: 400 0.8rem/1.5 var(--font-body); opacity: 0; transform: translateY(-6px); transition: opacity 0.2s, transform 0.3s var(--ease-editorial); }
+.cursor-ring.has-label span { opacity: 1; transform: none; }
+
+/* ---------- Hero lamp ---------- */
+.hero__lamp {
+  --lx: 60%; --ly: 50%;
+  position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity 0.7s;
+  -webkit-mask-image: radial-gradient(circle min(30vw, 400px) at var(--lx) var(--ly), rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.42) 45%, transparent);
+  mask-image: radial-gradient(circle min(30vw, 400px) at var(--lx) var(--ly), rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.42) 45%, transparent);
+}
+.hero__lamp.is-lit { opacity: 0.85; }
+
+/* ---------- Light on frames and rules ---------- */
+.gallery-item__media { position: relative; }
+.gallery-item__media::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.4s; mix-blend-mode: soft-light;
+  background: radial-gradient(circle 190px at var(--gx, 50%) var(--gy, 50%), rgba(255, 236, 196, 0.95), transparent);
+}
+.gallery-item:hover .gallery-item__media::after { opacity: 1; }
+.rule-item { background: radial-gradient(circle 170px at var(--gx, 50%) var(--gy, 50%), rgba(212, 176, 120, 0.2), transparent) no-repeat; background-size: 0 0; }
+.rule-item:hover { background-size: auto; }
+.rule-item__icon { transition: background-color 0.35s, color 0.35s, rotate 0.6s var(--ease-editorial); }
+.rule-item:hover .rule-item__icon { background: var(--emerald); color: var(--brass-bright); rotate: 360deg; }

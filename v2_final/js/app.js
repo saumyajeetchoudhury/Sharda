@@ -1,5 +1,7 @@
-import { initMotion } from './motion.js?v=14';
+import { initMotion } from './motion.js?v=15';
 import { initChronicles } from './chronicles.js?v=12';
+import { initCursor } from './cursor.js?v=1';
+import { initGuide } from './guide.js?v=1';
 import {
   SHARDA_LOCATION,
   BOOKING_CONFIG,
@@ -13,59 +15,6 @@ import {
 import { ROUTES } from '../data/routes.js?v=1';
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* 2. Magnetic Brass-Dot Cursor */
-function initCursor() {
-  if (prefersReducedMotion || window.matchMedia('(pointer: coarse), (hover: none)').matches) return;
-  const dot = document.getElementById('cursor-dot');
-  const ring = document.getElementById('cursor-ring');
-  if (!dot || !ring) return;
-
-  let mouseX = 0;
-  let mouseY = 0;
-  let ringX = 0;
-  let ringY = 0;
-
-  let running = false;
-  const tick = () => {
-    ringX += (mouseX - ringX) * 0.16;
-    ringY += (mouseY - ringY) * 0.16;
-    ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
-    if (Math.abs(mouseX - ringX) > 0.2 || Math.abs(mouseY - ringY) > 0.2) requestAnimationFrame(tick);
-    else running = false;
-  };
-
-  window.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    const typing = Boolean(e.target.closest?.('input, textarea, select'));
-    dot.style.opacity = typing ? '0' : '1';
-    ring.style.opacity = typing ? '0' : '1';
-    dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
-    if (!running) { running = true; requestAnimationFrame(tick); }
-  });
-
-  document.addEventListener('mouseleave', () => {
-    dot.style.opacity = '0';
-    ring.style.opacity = '0';
-  });
-
-  document.addEventListener('mouseover', (e) => {
-    if (e.target.closest('input, textarea, select')) {
-      dot.style.opacity = '0';
-      ring.style.opacity = '0';
-      return;
-    }
-    if (e.target.closest('a, button, .hotspot, .sharda-pin, .landmark-pin, .gallery-item, .cb-cover, .cb-ph, .cb-slot, .cb-pills button, .cb-dia button')) {
-      ring.classList.add('is-hover');
-    }
-  });
-  document.addEventListener('mouseout', (e) => {
-    if (e.target.closest('a, button, .hotspot, .sharda-pin, .landmark-pin, .gallery-item, .cb-cover, .cb-ph, .cb-slot, .cb-pills button, .cb-dia button')) {
-      ring.classList.remove('is-hover');
-    }
-  });
-}
 
 /* 3. Sticky Header, Mobile Drawer & Lenis Smooth Scroll */
 function initNavigation() {
@@ -723,4 +672,5 @@ initStayForm();
 initTabKeys();
 initChronicles();
 initMotion();
+initGuide();
 window.addEventListener('pageshow', (e) => { if (e.persisted) window.ScrollTrigger?.refresh(); });
