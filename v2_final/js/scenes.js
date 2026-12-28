@@ -27,7 +27,7 @@ export function interludeScene(gsap, SplitText) {
   suite.insertAdjacentHTML('beforebegin', `<section class="interlude" aria-label="About the suite">
     ${svg('ornament interlude__wheel', '0 0 400 400', wheel)}
     ${shot('chambre-bed-to-lounge.webp', 'interlude__arch--l')}
-    <p class="interlude__text">Tall green doors. Painted terracotta arches. Cool terrazzo underfoot, and afternoon sun falling through wrought-iron grilles.</p>
+    <p class="interlude__text">Tall green doors. A quiet reading room. Cool terrazzo underfoot, and afternoon sun falling through wrought-iron grilles.</p>
     ${shot('salon-vaulted-ceiling.webp', 'interlude__arch--r')}
     <p class="interlude__tag">Interiors by STHIRA Studio</p>
   </section>`);

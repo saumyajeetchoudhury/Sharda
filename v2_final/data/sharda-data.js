@@ -27,7 +27,7 @@ export const GALLERY_PHOTOS = [
     id: 'chambre-bed',
     room: 'chambre',
     roomLabel: 'La Chambre',
-    title: 'Sage stripes & queen bed',
+    title: 'King bed & bedside lighting',
     file: 'chambre-striped-bed.webp',
     src: photoUrl('chambre-striped-bed.webp'),
     orientation: 'portrait',
@@ -37,7 +37,7 @@ export const GALLERY_PHOTOS = [
     id: 'salon-vault',
     room: 'salon',
     roomLabel: 'Le Salon',
-    title: 'Green painted ceiling salon',
+    title: 'Reading room & armchairs',
     file: 'salon-vaulted-ceiling.webp',
     src: photoUrl('salon-vaulted-ceiling.webp'),
     orientation: 'portrait',
@@ -83,7 +83,7 @@ export const GALLERY_PHOTOS = [
     id: 'salon-doorway',
     room: 'salon',
     roomLabel: 'Le Salon',
-    title: 'Scalloped green doorway',
+    title: 'Green panelled doorway',
     file: 'salon-scalloped-doorway.webp',
     src: photoUrl('salon-scalloped-doorway.webp'),
     orientation: 'portrait'
@@ -123,30 +123,30 @@ export const SUITE_ROOMS = {
     frenchLabel: 'Le Salon',
     title: 'The Green Room',
     description:
-      'A flat rectangular ceiling painted deep green spans above speckled terrazzo floors. Slipcovered armchairs, a round drum table, and green-framed barred windows frame a quiet reading room behind scalloped green doors.',
+      'A quiet sitting and reading room with slipcovered armchairs, a round drum table, an open bookshelf, and a green-framed barred window over cool terrazzo floors, entered through a green panelled door.',
     angles: [
       {
         id: 'salon-vault',
-        label: 'Ceiling & Seating',
+        label: 'Seating & Window',
         src: photoUrl('salon-vaulted-ceiling.webp'),
-        alt: 'Sitting room with flat green painted ceiling, ceiling fan, bookshelf, brown drum table, armchairs, and barred green window',
+        alt: 'Sitting room with ceiling fan, bookshelf, brown drum table, slipcovered armchairs, and green barred window',
         hotspots: [
           {
-            x: 30,
-            y: 31,
+            x: 46,
+            y: 18,
             h: 'mid',
             v: 'below',
             tight: true,
             tag: 'Ceiling',
-            title: 'Green Painted Ceiling',
-            desc: 'A flat rectangular ceiling painted deep green spans the room overhead, paired with a white ceiling fan and recessed light.'
+            title: 'Ceiling Fan & Light',
+            desc: 'A white ceiling fan and recessed light overhead above the sitting area.'
           },
           {
             x: 64,
             y: 49,
             tag: 'Window',
             title: 'Green-Framed Window',
-            desc: 'Traditional iron-barred casement window painted green, softened with patterned cream curtains.'
+            desc: 'Traditional iron-barred casement window in green, softened with patterned cream curtains.'
           },
           {
             x: 15,
@@ -195,16 +195,16 @@ export const SUITE_ROOMS = {
       },
       {
         id: 'salon-doorway',
-        label: 'Scalloped Doorway',
+        label: 'Doorway',
         src: photoUrl('salon-scalloped-doorway.webp'),
-        alt: 'Scalloped green border framing an open panelled green door looking through to the main chamber',
+        alt: 'Open green panelled door with painted scalloped frame looking through to the main chamber',
         hotspots: [
           {
-            x: 50,
-            y: 8,
-            tag: 'Detail',
-            title: 'Scalloped Green Trim',
-            desc: 'A hand-painted green scalloped motif frames the doorway jambs and lintel.'
+            x: 35,
+            y: 55,
+            tag: 'Seating',
+            title: 'Reading Armchair',
+            desc: 'One of the slipcovered armchairs with a cream cushion waiting just inside the sitting room.'
           },
           {
             x: 62,
@@ -229,20 +229,20 @@ export const SUITE_ROOMS = {
     frenchLabel: 'La Chambre',
     title: 'The Main Chamber & Study',
     description:
-      'Vertical sage stripes rise across the wall and ceiling beside a dark slatted headboard and bedside sconces. The open room pairs a sofa corner, wall-mounted TV on an ochre arch, and a curved wall desk by the green door.',
+      'A bright room pairing a king bed with a dark slatted headboard and bedside sconces, a sofa and coffee table corner, a wall-mounted TV above a floating console, and a curved study desk by the green door.',
     angles: [
       {
         id: 'chambre-bed',
-        label: 'Bed & Stripes',
+        label: 'King Bed',
         src: photoUrl('chambre-striped-bed.webp'),
-        alt: 'Queen bed with dark slatted headboard and beige quilt centered beneath drawn cream curtains and sage-striped wall',
+        alt: 'King bed with dark slatted headboard and beige quilt beneath drawn cream curtains and bedside lamps',
         hotspots: [
           {
-            x: 42,
-            y: 15,
-            tag: 'Wall Paint',
-            title: 'Sage Vertical Stripes',
-            desc: 'Alternating pale sage and cream stripes run up the headboard wall and continue across the ceiling.'
+            x: 52,
+            y: 36,
+            tag: 'Window',
+            title: 'Drawn Cream Curtains',
+            desc: 'Patterned cream curtains hanging behind the headboard to soften daylight and add privacy.'
           },
           {
             x: 52,
@@ -264,7 +264,7 @@ export const SUITE_ROOMS = {
         id: 'chambre-wide',
         label: 'Wide View',
         src: photoUrl('chambre-sofa-bed-wide.webp'),
-        alt: 'Wide view of the main chamber showing tripod lamp, dark sofa, glass coffee table, green window, arched mirror, queen bed, and wardrobe',
+        alt: 'Wide view of the main chamber showing tripod lamp, dark sofa, glass coffee table, green window, arched mirror, king bed, and wardrobe',
         hotspots: [
           {
             x: 19,
@@ -292,22 +292,22 @@ export const SUITE_ROOMS = {
             y: 37,
             tag: 'Storage',
             title: 'Built-In Wardrobe',
-            desc: 'Tall white double-door wardrobe with slim side shelves tucked beside the queen bed.'
+            desc: 'Tall white double-door wardrobe with slim side shelves tucked beside the king bed.'
           }
         ]
       },
       {
         id: 'chambre-tv',
-        label: 'TV & Arch',
+        label: 'TV & Seating',
         src: photoUrl('chambre-tv-arch.webp'),
-        alt: 'Wall-mounted TV over a painted ochre arch and white floating console, with glass coffee table, sofa, green doorway, and tripod lamp',
+        alt: 'Wall-mounted TV and white floating console with glass coffee table, sofa, green doorway, and tripod lamp',
         hotspots: [
           {
             x: 20,
             y: 40,
             tag: 'Media Wall',
-            title: 'TV & Ochre Arch',
-            desc: 'A flat-screen TV mounted over a painted warm ochre arch above a slim white floating console.'
+            title: 'TV & Floating Console',
+            desc: 'A flat-screen TV mounted above a slim white floating console facing the seating area.'
           },
           {
             x: 61,
@@ -350,7 +350,7 @@ export const SUITE_ROOMS = {
             y: 45,
             tag: 'Joinery',
             title: 'Green Panelled Door',
-            desc: 'Arched-panel door painted forest green with matte black hardware, right beside the desk.'
+            desc: 'Forest green panelled door with matte black hardware, right beside the desk.'
           }
         ]
       }
@@ -391,7 +391,7 @@ export const SUITE_ROOMS = {
             y: 49,
             tag: 'Daylight',
             title: 'Green Slatted Window',
-            desc: 'Horizontal slatted privacy window painted green, bringing ventilation and light above the tub.'
+            desc: 'Horizontal slatted green privacy window bringing ventilation and natural light above the tub.'
           }
         ]
       },
@@ -413,7 +413,7 @@ export const SUITE_ROOMS = {
             y: 29,
             tag: 'Ventilation',
             title: 'Slatted Privacy Window',
-            desc: 'Tall recessed window fitted with closely spaced horizontal slats painted deep green.'
+            desc: 'Tall recessed window fitted with closely spaced green horizontal slats.'
           },
           {
             x: 22,
@@ -563,9 +563,9 @@ export const BHUBANESWAR_SPOTS = [
 export const HOUSE_RHYTHM = {
   morning: {
     title: 'Slow Mornings in the Suite',
-    summary: 'Soft light and a cross-breeze come through the green-grilled windows, and tea is a few steps away at the pantry counter.',
+    summary: 'Soft light and a cross-breeze come through the green-grilled windows, and the private kitchenette is a few steps away.',
     points: [
-      'A private pantry counter with storage for tea, coffee and snacks',
+      'A private kitchenette equipped with an electric kettle, an induction cooktop and a mini fridge',
       'A deep, cushioned sofa facing the windows',
       'Cool terrazzo underfoot and sage-panelled doors'
     ]
@@ -585,13 +585,13 @@ export const HOUSE_RHYTHM = {
     points: [
       'A tripod lamp for evening reading in the sitting room',
       'A marble soaking tub and a rain shower with botanical tilework',
-      'The painted terracotta arch niche in the sitting room'
+      'A flat-screen TV and floating console facing the sofa'
     ]
   }
 };
 
 export const HOUSE_FAQ = [
-  { q: 'What is in the pantry?', a: 'A private pantry counter with storage for tea, coffee and local snacks. Message us if you would like to know exactly what is set out for your stay.' },
+  { q: 'What is in the kitchenette?', a: 'A private kitchenette equipped with an electric kettle, an induction cooktop and a mini fridge. Message us if you would like to know exactly what is set out for your stay.' },
   { q: 'Can I work from the suite?', a: 'Yes. A curved desk with overhead shelving and dedicated power outlets sits apart from the bed. For video calls or a specific connection need, message us before you book and we will confirm.' },
   { q: 'What time can I arrive and leave?', a: 'We agree arrival and departure times with each guest. Tell us your plans when you enquire and we will confirm.' },
   { q: 'How do I book?', a: 'Use Plan Your Stay below to compose a WhatsApp note, call us directly, or book through Airbnb, Booking.com, or Agoda.' }
@@ -617,8 +617,8 @@ export const GUEST_DESK = {
   uploadPreset: 'sharda-guest', // unsigned upload preset
   maxPerDay: 3,
   host: [
-    { photoId: 'chambre-bed', caption: 'Sage stripes & bed', fx: 0.05, fy: 0.2, r: -5 },
-    { photoId: 'salon-vault', caption: 'Green painted salon', fx: 0.72, fy: 0.14, r: 4 },
+    { photoId: 'chambre-bed', caption: 'The king bed', fx: 0.05, fy: 0.2, r: -5 },
+    { photoId: 'salon-vault', caption: 'The Green Room', fx: 0.72, fy: 0.14, r: 4 },
     { photoId: 'exterior-facade', caption: 'Entrance at dusk', fx: 0.38, fy: 0.55, r: -2 }
   ],
   approved: [] // { src: 'https://…', caption: '…', who: 'Meera, Kolkata' }

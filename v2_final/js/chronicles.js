@@ -3,7 +3,7 @@
    A closed book that unties and opens. Every page is the same size.
    Guests add pages; the host approves them into CHRONICLES.pages.
    ========================================================================== */
-import { CHRONICLES, GALLERY_PHOTOS } from '../data/sharda-data.js?v=25';
+import { CHRONICLES, GALLERY_PHOTOS } from '../data/sharda-data.js?v=29';
 
 const LOGO = new URL('../../assets/logo-transparent.png', import.meta.url).href;
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -182,7 +182,7 @@ export function initChronicles() {
     const R = `<form class="cb-form" onsubmit="return false" novalidate><h3>About you &amp; your stay</h3>
       <div class="cb-two">${inp('name', 'Your name', 'e.g. Meera')}${inp('city', 'From', 'City')}</div>
       <div class="cb-two">${inp('arrived', 'Arrived carrying', 'e.g. a deadline')}${inp('left', 'Left carrying', 'e.g. a calm head')}</div>
-      <div class="cb-two">${inp('word', 'Sharda in one word', 'One word', 20)}${inp('corner', 'A corner you fell for', 'e.g. the niche')}</div>
+      <div class="cb-two">${inp('word', 'Sharda in one word', 'One word', 20)}${inp('corner', 'A corner you fell for', 'e.g. the reading room')}</div>
       <span class="cb-lab">Your favourite hour</span><div class="cb-pills" id="cb-hours">${HOURS.map((h) => `<button type="button" aria-pressed="${F.hour === h}" data-h="${h}">${h}</button>`).join('')}</div></form>${sprigs}`;
     return [L, R];
   }

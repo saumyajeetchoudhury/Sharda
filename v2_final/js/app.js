@@ -1,5 +1,5 @@
-import { initMotion } from './motion.js?v=13';
-import { initChronicles } from './chronicles.js?v=8';
+import { initMotion } from './motion.js?v=14';
+import { initChronicles } from './chronicles.js?v=12';
 import {
   SHARDA_LOCATION,
   BOOKING_CONFIG,
@@ -9,7 +9,7 @@ import {
   HOUSE_RHYTHM,
   HOUSE_FAQ,
   GUEST_WORDS
-} from '../data/sharda-data.js?v=25';
+} from '../data/sharda-data.js?v=29';
 import { ROUTES } from '../data/routes.js?v=1';
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
