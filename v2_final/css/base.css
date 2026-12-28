@@ -382,13 +382,14 @@ a {
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 2.25rem;
+  gap: clamp(1.1rem, 1.8vw, 1.95rem);
 }
 
 .site-nav a {
-  font-size: 0.75rem;
-  letter-spacing: 0.2em;
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--ivory);
   position: relative;
   padding-block: 0.3rem;
@@ -473,11 +474,11 @@ a {
 }
 
 @media (max-width: 1180px) {
-  .site-nav { gap: 1.35rem; }
-  .site-nav a { letter-spacing: 0.13em; white-space: nowrap; }
+  .site-nav { gap: 1.05rem; }
+  .site-nav a { font-size: 0.7rem; letter-spacing: 0.1em; white-space: nowrap; }
 }
 
-@media (max-width: 920px) {
+@media (max-width: 1000px) {
   .site-nav {
     display: none;
   }
