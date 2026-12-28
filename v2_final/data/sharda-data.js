@@ -37,7 +37,7 @@ export const GALLERY_PHOTOS = [
     id: 'salon-vault',
     room: 'salon',
     roomLabel: 'Le Salon',
-    title: 'Green barrel-vaulted salon',
+    title: 'Green painted ceiling salon',
     file: 'salon-vaulted-ceiling.webp',
     src: photoUrl('salon-vaulted-ceiling.webp'),
     orientation: 'portrait',
@@ -121,15 +121,15 @@ export const SUITE_ROOMS = {
   salon: {
     id: 'salon',
     frenchLabel: 'Le Salon',
-    title: 'The Vaulted Green Room',
+    title: 'The Green Room',
     description:
-      'A high barrel-vaulted ceiling painted deep green rises above speckled terrazzo floors. Slipcovered armchairs, a round drum table, and green-framed barred windows frame a quiet reading room behind scalloped green doors.',
+      'A flat rectangular ceiling painted deep green spans above speckled terrazzo floors. Slipcovered armchairs, a round drum table, and green-framed barred windows frame a quiet reading room behind scalloped green doors.',
     angles: [
       {
         id: 'salon-vault',
-        label: 'Vault & Seating',
+        label: 'Ceiling & Seating',
         src: photoUrl('salon-vaulted-ceiling.webp'),
-        alt: 'High green barrel-vaulted sitting room with ceiling fan, bookshelf, brown drum table, armchairs, and barred green window',
+        alt: 'Sitting room with flat green painted ceiling, ceiling fan, bookshelf, brown drum table, armchairs, and barred green window',
         hotspots: [
           {
             x: 30,
@@ -138,8 +138,8 @@ export const SUITE_ROOMS = {
             v: 'below',
             tight: true,
             tag: 'Ceiling',
-            title: 'Green Barrel Vault',
-            desc: 'A deep green barrel-vaulted ceiling lifts the room overhead, paired with a white ceiling fan and recessed light.'
+            title: 'Green Painted Ceiling',
+            desc: 'A flat rectangular ceiling painted deep green spans the room overhead, paired with a white ceiling fan and recessed light.'
           },
           {
             x: 64,
@@ -321,7 +321,7 @@ export const SUITE_ROOMS = {
             y: 39,
             tag: 'Connection',
             title: 'Hall to Le Salon',
-            desc: 'Curtained doorway revealing the green panelled doors leading through to the vaulted sitting room.'
+            desc: 'Curtained doorway revealing the green panelled doors leading through to the green sitting room.'
           }
         ]
       },
@@ -618,7 +618,7 @@ export const GUEST_DESK = {
   maxPerDay: 3,
   host: [
     { photoId: 'chambre-bed', caption: 'Sage stripes & bed', fx: 0.05, fy: 0.2, r: -5 },
-    { photoId: 'salon-vault', caption: 'Vaulted green salon', fx: 0.72, fy: 0.14, r: 4 },
+    { photoId: 'salon-vault', caption: 'Green painted salon', fx: 0.72, fy: 0.14, r: 4 },
     { photoId: 'exterior-facade', caption: 'Entrance at dusk', fx: 0.38, fy: 0.55, r: -2 }
   ],
   approved: [] // { src: 'https://…', caption: '…', who: 'Meera, Kolkata' }
