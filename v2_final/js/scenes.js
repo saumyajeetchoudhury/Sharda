@@ -21,7 +21,7 @@ export function heroEdgeScene(gsap, ScrollTrigger) {
 export function interludeScene(gsap, SplitText) {
   const suite = document.getElementById('suite');
   if (!suite) return;
-  const shot = (file, cls) => `<figure class="interlude__arch ${cls}"><img class="editorial-photo" src="../photos/${file}" alt="" loading="lazy" /></figure>`;
+  const shot = (file, cls) => `<figure class="interlude__arch ${cls}"><img class="editorial-photo" src="${new URL(`../../photos/${encodeURIComponent(file)}`, import.meta.url).href}" alt="" loading="lazy" /></figure>`;
   let wheel = '';
   [190, 150, 96].forEach((r, i) => { wheel += rosette(200, 200, r, 16 - i * 4) + `<circle cx="200" cy="200" r="${r + 6}"/>`; });
   suite.insertAdjacentHTML('beforebegin', `<section class="interlude" aria-label="About the suite">

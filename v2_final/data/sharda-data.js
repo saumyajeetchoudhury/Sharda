@@ -1,6 +1,6 @@
 // Sharda v2 — Curated Real Photography & Slow-Travel Journal Data
 
-const photoUrl = (filename) => `../photos/${encodeURIComponent(filename)}`;
+const photoUrl = (filename) => new URL(`../../photos/${encodeURIComponent(filename)}`, import.meta.url).href;
 
 export const SHARDA_LOCATION = {
   lat: 20.2844311,

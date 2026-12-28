@@ -3,9 +3,9 @@
    A closed book that unties and opens. Every page is the same size.
    Guests add pages; the host approves them into CHRONICLES.pages.
    ========================================================================== */
-import { CHRONICLES, GALLERY_PHOTOS } from '../data/sharda-data.js?v=23';
+import { CHRONICLES, GALLERY_PHOTOS } from '../data/sharda-data.js?v=24';
 
-const LOGO = '../assets/logo-transparent.png';
+const LOGO = new URL('../../assets/logo-transparent.png', import.meta.url).href;
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const NS = (vb, inner) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${inner}</svg>`;
 const uri = (svg) => 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
