@@ -19,7 +19,7 @@ export const BOOKING_CONFIG = {
   airbnbUrl: 'https://www.airbnb.co.in/rooms/1847913619338010608?adults=1&s=67&unique_share_id=859a544e-5d1e-4687-8dc0-ded8e936a218',
   bookingUrl: 'https://www.booking.com/Share-85nhDC',
   agodaUrl: 'https://www.agoda.com/sharda/hotel/bhubaneswar-in.html',
-  addressLabel: 'Unit 4, Madhusudan Nagar, Bhubaneswar, Odisha 751022'
+  addressLabel: 'Plot No. 1132, Old AG Colony, Unit 4, Madhusudan Nagar, Bhubaneswar, Odisha 751022'
 };
 
 export const GALLERY_PHOTOS = [

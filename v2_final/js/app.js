@@ -1,5 +1,5 @@
 import { initMotion } from './motion.js?v=15';
-import { initChronicles } from './chronicles.js?v=13';
+import { initChronicles } from './chronicles.js?v=14';
 import { initCursor } from './cursor.js?v=1';
 import { initGuide } from './guide.js?v=2';
 import {
@@ -11,7 +11,7 @@ import {
   HOUSE_RHYTHM,
   HOUSE_FAQ,
   GUEST_WORDS
-} from '../data/sharda-data.js?v=30';
+} from '../data/sharda-data.js?v=31';
 import { ROUTES } from '../data/routes.js?v=1';
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
