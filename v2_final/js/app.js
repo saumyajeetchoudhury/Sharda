@@ -1,4 +1,4 @@
-import { initMotion } from './motion.js?v=15';
+import { initMotion } from './motion.js?v=16';
 import { initChronicles } from './chronicles.js?v=14';
 import { initCursor } from './cursor.js?v=1';
 import { initGuide } from './guide.js?v=2';

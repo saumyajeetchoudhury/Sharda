@@ -12,7 +12,7 @@ export function heroEdgeScene(gsap, ScrollTrigger) {
   const rules = edge.querySelectorAll('.hero-edge__rule');
   gsap.set(mark, { autoAlpha: 0, y: 8 });
   gsap.set(rules, { scaleX: 0 });
-  gsap.timeline({ scrollTrigger: { trigger: edge, start: 'top 90%', once: true } })
+  gsap.timeline({ scrollTrigger: { trigger: edge, start: 'top 90%', toggleActions: 'play none none none' } })
     .to(mark, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power2.out', clearProps: 'transform' })
     .to(rules, { scaleX: 1, duration: 0.9, ease: 'power3.out' }, '-=0.45');
 }
@@ -55,13 +55,13 @@ function headingScene(gsap, SplitText) {
     const { words } = new SplitText(title, { type: 'words', mask: 'words' });
     gsap.from(words, {
       yPercent: 110, rotation: 6, duration: 1, ease: 'expo.out', stagger: 0.07,
-      scrollTrigger: { trigger: title, start: 'top 90%', once: true }
+      scrollTrigger: { trigger: title, start: 'top 90%', toggleActions: 'play none none none' }
     });
   });
   const soft = '.french-kicker, .section-lead:not(#rhythm-summary), .stay-form .field';
   document.querySelectorAll(soft).forEach((el) => {
     if (el.closest('.room-editorial')) return;
-    gsap.from(el, { y: 36, autoAlpha: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 94%', once: true } });
+    gsap.from(el, { y: 36, autoAlpha: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 94%', toggleActions: 'play none none none' } });
   });
 }
 
@@ -81,16 +81,16 @@ function mapScene(gsap) {
       .fromTo(q('.tf-ros'), { scale: 0.6 }, { scale: 1, ease: 'none', duration: 0.5 }, '<');
     gsap.fromTo(q('.tf-pillar'), { clipPath: 'inset(0 0 100% 0)' }, {
       clipPath: 'inset(0 0 0% 0)', duration: 1.8, ease: 'power2.inOut', stagger: 0.15, clearProps: 'clipPath',
-      scrollTrigger: { trigger: section, start: 'top 55%', once: true }
+      scrollTrigger: { trigger: section, start: 'top 55%', toggleActions: 'play none none none' }
     });
     gsap.fromTo(q('.tf-sillg'), { autoAlpha: 0 }, {
       autoAlpha: 1, duration: 1.2, ease: 'power2.out',
-      scrollTrigger: { trigger: q('.tf-sill')[0], start: 'top 95%', once: true }
+      scrollTrigger: { trigger: q('.tf-sill')[0], start: 'top 95%', toggleActions: 'play none none none' }
     });
   }
   gsap.from('.map-canvas', {
     clipPath: 'inset(0% 50% 0% 50%)', duration: 1.3, ease: 'expo.inOut', clearProps: 'clipPath',
-    scrollTrigger: { trigger: '.map-canvas', start: 'top 85%', once: true }
+    scrollTrigger: { trigger: '.map-canvas', start: 'top 85%', toggleActions: 'play none none none' }
   });
   // the road draws itself like ink; the dash is cleared afterwards so it stays crisp when the map is zoomed
   const ink = ({ paths = [], animate }) => {
@@ -114,7 +114,7 @@ function mapScene(gsap) {
 function galleryScene(gsap) {
   document.querySelectorAll('.gallery-item').forEach((item, i) => {
     const img = item.querySelector('img');
-    const tl = gsap.timeline({ delay: (i % 4) * 0.09, scrollTrigger: { trigger: item, start: 'top 94%', once: true } });
+    const tl = gsap.timeline({ delay: (i % 4) * 0.09, scrollTrigger: { trigger: item, start: 'top 94%', toggleActions: 'play none none none' } });
     tl.fromTo(item, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.inOut', clearProps: 'clipPath' })
       .fromTo(img, { scale: 1.45 }, { scale: 1, duration: 1.5, ease: 'expo.out', clearProps: 'transform' }, 0.2);
     if (!fine) return;
@@ -133,7 +133,7 @@ function galleryScene(gsap) {
 }
 
 /* ---------- House rhythm: the sun travels and the sky changes with each tab ---------- */
-function rhythmScene(gsap) {
+function rhythmScene(gsap, ScrollTrigger) {
   const section = document.getElementById('rhythm');
   const tabs = section?.querySelector('.rhythm-tabs');
   if (!tabs) return;
@@ -165,9 +165,11 @@ function rhythmScene(gsap) {
   place();
   gsap.to(rays, { rotation: 360, duration: 24, repeat: -1, ease: 'none', svgOrigin: '0 0' });
   tabs.querySelectorAll('.rhythm-tab').forEach((b) => b.addEventListener('click', () => { active = b.dataset.rhythm; go(active); }));
-  window.ScrollTrigger.create({ trigger: section, start: 'top 60%', once: true, onEnter: () => go(active) });
+  let entered = false;
+  const enter = () => { if (!entered) { entered = true; go(active); } };
+  ScrollTrigger.create({ trigger: section, start: 'top 60%', onEnter: enter, onEnterBack: enter });
   // the section height changes with the tab and the open answer
-  document.addEventListener('sharda:rhythm', () => gsap.delayedCall(0.1, () => window.ScrollTrigger.refresh()));
+  document.addEventListener('sharda:rhythm', () => gsap.delayedCall(0.1, () => ScrollTrigger.refresh()));
 }
 
 
@@ -240,7 +242,7 @@ function rulesScene(gsap) {
   gsap.fromTo(card, { rotationX: 24, y: 110, scale: 0.94, transformPerspective: 1400, transformOrigin: '50% 100%' },
     { rotationX: 0, y: 0, scale: 1, ease: 'none', clearProps: 'transform', scrollTrigger: { trigger: card.parentElement, start: 'top 95%', end: 'top 35%', scrub: 0.6 } });
   card.querySelectorAll('.rule-item').forEach((item, i) => {
-    const tl = gsap.timeline({ delay: (i % 2) * 0.12, scrollTrigger: { trigger: item, start: 'top 102%', once: true } });
+    const tl = gsap.timeline({ delay: (i % 2) * 0.12, scrollTrigger: { trigger: item, start: 'top 102%', toggleActions: 'play none none none' } });
     tl.from(item.querySelector('.rule-item__icon'), { scale: 0, rotation: -120, duration: 0.8, ease: 'back.out(1.6)', clearProps: 'transform' })
       .fromTo(item.querySelectorAll('.rule-item__icon svg *'), { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.9, stagger: 0.08, ease: 'power2.inOut' }, 0.15)
       .from(item.querySelector('.rule-item__body'), { x: 26, autoAlpha: 0, duration: 0.7, ease: 'power3.out', clearProps: 'transform' }, 0.1);
@@ -255,7 +257,7 @@ function closingScene(gsap, SplitText) {
     const el = lead.nextElementSibling;
     gsap.to(el.querySelector('.seal__ring'), { rotation: 360, duration: 30, repeat: -1, ease: 'none', transformOrigin: '50% 50%' });
     gsap.fromTo(el.querySelectorAll(`.seal__art :is(${SHAPES})`), { drawSVG: '0%' },
-      { drawSVG: '100%', duration: 1.4, stagger: { amount: 0.8 }, scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+      { drawSVG: '100%', duration: 1.4, stagger: { amount: 0.8 }, scrollTrigger: { trigger: el, start: 'top 92%', toggleActions: 'play none none none' } });
   }
   const footer = document.querySelector('.site-footer');
   if (!footer) return;
@@ -296,15 +298,18 @@ function chrome(gsap, ScrollTrigger) {
 }
 
 export function lowerScenes(gsap, ScrollTrigger, SplitText) {
-  headingScene(gsap, SplitText);
-  mapScene(gsap);
-  galleryScene(gsap);
-  rhythmScene(gsap);
-  jaliField(gsap, document.getElementById('explore'));
-  jaliField(gsap, document.getElementById('rhythm'));
-  rulesScene(gsap);
-  closingScene(gsap, SplitText);
-  chrome(gsap, ScrollTrigger);
+  const safe = (name, fn, onFail) => {
+    try { fn(); } catch (err) { console.warn(`[sharda] ${name} skipped`, err); onFail?.(); }
+  };
+  safe('headings', () => headingScene(gsap, SplitText));
+  safe('map', () => mapScene(gsap));
+  safe('gallery', () => galleryScene(gsap));
+  safe('rhythm', () => rhythmScene(gsap, ScrollTrigger), staticRhythm);
+  safe('jali explore', () => jaliField(gsap, document.getElementById('explore')));
+  safe('jali rhythm', () => jaliField(gsap, document.getElementById('rhythm')));
+  safe('rules', () => rulesScene(gsap));
+  safe('closing', () => closingScene(gsap, SplitText));
+  safe('chrome', () => chrome(gsap, ScrollTrigger));
 }
 
 

@@ -1,5 +1,5 @@
 // "Tarakasi Drafting" — Hero and Suite choreography
-import { heroEdgeScene, interludeScene, lowerScenes, staticRhythm } from './scenes.js?v=13';
+import { heroEdgeScene, interludeScene, lowerScenes, staticRhythm } from './scenes.js?v=14';
 import { dancerOrnament, introDrawing, doorDrawing, portalArch } from './ornaments.js';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
