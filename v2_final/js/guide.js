@@ -46,7 +46,7 @@ const REMARKS = [
   ['#checkout', 'And when do you leave us?'],
   ['#guests', 'The suite is made for one or two.'],
   ['#purpose', 'Tell us what kind of stay it is.'],
-  ['#notes', 'Early check-in or an airport transfer? Ask here.'],
+  ['#notes', 'Early check-in or a special request? Ask here.'],
   ['#whatsapp-btn', 'This opens WhatsApp with your note ready to send.'],
   ['#book-expand', 'Airbnb, Booking.com and Agoda are all in here.'],
   ['.header-actions .btn, .hero__actions .btn--ghost-light', 'This takes you straight to dates and booking.'],

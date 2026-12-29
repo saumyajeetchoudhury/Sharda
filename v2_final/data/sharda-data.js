@@ -638,5 +638,26 @@ export const CHRONICLES = {
   maxPhotos: 6,
   maxPerDay: 2,
   houseIds: ['chambre-bed', 'salon-vault', 'bain-overview'],
-  pages: []
+  pages: [
+    {
+      name: 'Amar',
+      city: 'Kerala',
+      month: 'December 2026',
+      hour: 'Slow noon',
+      photos: [
+        'https://res.cloudinary.com/gt8efoul/image/upload/v1798519157/fehwny3vzlkz3tac1btm.jpg',
+        'https://res.cloudinary.com/gt8efoul/image/upload/v1798519160/urpshyllieieno7x9mkf.jpg',
+        'https://res.cloudinary.com/gt8efoul/image/upload/v1798519161/hiblccprfpzp32ft7m8e.jpg',
+        'https://res.cloudinary.com/gt8efoul/image/upload/v1798519162/dsq5r8yi3mxpdy5pmjj4.jpg'
+      ],
+      stay: 'An outstanding stay with spotless rooms, warm hospitality and every facility thoughtfully in place, truly comfortable from check-in to checkout.\n\nEvery amenity I needed was right there, making the stay relaxing, hassle-free and absolutely worth recommending.',
+      ratings: [5, 5, 5],
+      qa: [
+        ['Arrived carrying', '26.12.2026'],
+        ['Left carrying', '29.12.2026'],
+        ['Sharda in one word', 'Outstanding'],
+        ['A corner we fell for', 'Living space']
+      ]
+    }
+  ]
 };
